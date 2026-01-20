@@ -1,0 +1,4213 @@
+openapi: 3.1.0
+info:
+  version: '1.0'
+  title: PayAllGlobal开放平台接口文档
+  summary: ''
+  description: "# Introduction.\n\nWelcome to PayAllGlobal.\n\nThe PayAllGlobal API is designed to be flexible and give you control in how and when you convert currencies, make payments and manage your accounts.\n\nWe recommend you read through the API Documentation in full to familiarise yourself with the features and workflows associated with the product. Demo account access can also be provided to you, and the Client ID and API key can be generated within Account settings > API keys in the Web Application.\n\nFor any assistance through the integration, your PayAllGlobal Business Development Manager and your allocated PayAllGlobal Client Integration Manager will be able to help guide you.\n# Versioning\n\nUnionPay uses versioning to improve our API contracts without affecting existing users.\n\nWhen we need to introduce a backwards-incompatible change, such as renaming or splitting a field, we will create a new date version which clients can migrate to when ready.\n### What is the latest version?\nThe latest version is `2024-01-01`.\n\n\n\n## 支付方式\n | <center>支付方式</center> | <center>支持国家</center> | <center>支付类型</center> | <center>Tokenization</center> | <center>MIT</center> | <center>必填参数(端到端支付必填)</center> | <center>交易币种</center> |\n| :----: | :----: | :----: | :----: | :----:| :----:| :----: |\n| VISA | 全球 | CREDIT_CARD | ☑️ | ☑️ | cardNo/firstName/lastName/cvv/expireYear/expireMonth | 全币种 |\n| MasterCard | 全球 | CREDIT_CARD | ☑️ | ☑️ | cardNo/firstName/lastName/cvv/expireYear/expireMonth | 全币种 |\n| JCB | 全球 | CREDIT_CARD | ☑️ | ☑️ | cardNo/firstName/lastName/cvv/expireYear/expireMonth | 全币种 |\n| DISCOVER | 全球 | CREDIT_CARD | ☑️ | ☑️ | cardNo/firstName/lastName/cvv/expireYear/expireMonth | 全币种 |\n| UNION_PAY | 全球 | CREDIT_CARD | ☑️ | ☑️ | cardNo/firstName/lastName/cvv/expireYear/expireMonth | 全币种 |\n| WEIXIN | 中国香港(HK) | QRCODE,MICROPAY,JSAPI,</br>MINIPROGRAM,APP,H5\t | - | - | - | CNY,HKD |\n| UNIONPAY | 中国香港(HK) | WEB,PAN_PRESENT,QRCODE,</br>H5,3DS | - | - | - | CNY,HKD |\n| ALIPAY_CN | 中国(CN) | H5,WEB,APP\t | - | - | - | CNY,USD,HKD|\n| ALIPAY_HK | 中国香港(HK) | H5,WEB,APP\t | - | - | - | HKD,USD|\n| ALIPAY_HK | 中国香港(HK) | H5,WEB,APP\t | - | - | - | HKD,USD|\n| GCASH | 菲律宾(PH)| H5,WEB,BILLS\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | PHP,USD |\n| BPI | 菲律宾(PH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | PHP,USD |\n| MAYA | 菲律宾(PH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | PHP |\n| BILLEASE | 菲律宾(PH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | PHP,USD |\n| Dragonpay | 菲律宾(PH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | PHP |\n| GrabPay_PH | 菲律宾(PH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | PHP |\n| TNG | 马来西亚(MY)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | MYR,USD |\n| BOOST | 马来西亚(MY)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | MYR,USD |\n| GrabPay_MY | 马来西亚(MY)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | MYR |\n| DANA | 印度尼西亚(ID)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | IDR,USD |\n| KAKAOPAY | 韩国(KR)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | KRW,USD |\n| NAVERPAY | 韩国(KR)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | KRW,USD |\n| TOSSPAY | 韩国(KR)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | KRW,USD |\n| TRUEMONEY | 泰国(TH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | THB,USD |\n| RABBIT_LINE_PAY | 泰国(TH)| H5,WEB\t | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | THB,USD |\n| BRAZIL_PIX | 巴西(BR)| H5,QRCODE | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | BRL |\n| Ewallet_PicPay | 巴西(BR)| H5,QRCODE | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | BRL |\n| Khipu | 智利(CL)| H5 | - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | CLP |\n| GrabPay_SG | 新加坡(SG)| H5,WEB\t | - |- | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | SGD,USD |\n| GoPay | 印度尼西亚(ID)| H5,WEB\t| - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | IDR |\n| OVO | 印度尼西亚(ID)| H5,WEB\t| - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | IDR |\n| DOKU | 印度尼西亚(ID)| H5,WEB\t| - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | IDR |\n| Konbini | 日本(JP)| H5,WEB\t| - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | JPY |\n| PayEasy | 日本(JP)| H5,WEB\t| - | - | countryCode/terminalType/osType<br/> [terminalType必填(WEB,WAP,APP);<br/> terminalType为WAP/APP时osType必填(IOS,ANDROID)] | JPY |"
+  termsOfService: ''
+  contact:
+    name: 技术支持
+    email: support@payallglobal.com
+    url: ''
+  license:
+    url: 'https://www.apache.org/licenses/LICENSE-2.0.html'
+    name: Apache 2.0
+servers:
+  - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+    description: 开发环境
+  - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+    description: 正式生产环境
+paths:
+  /api/mapi/v1/payments/open/api/pay:
+    post:
+      tags:
+        - 收单
+      summary: 消费
+      description: 发起消费交易，消费成功时会产生实际扣款
+      operationId: post-api-mapi-v1-payments-open-api-pay
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/APIPay'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayResponse'
+              examples:
+                Example 1:
+                  value:
+                    isSuccess: true
+                    errCode: string
+                    errMessage: string
+                    status: string
+                    traceId: string
+                    data:
+                      orderId: string
+                      merchantNo: string
+                      merchantOrderId: string
+                      currency: string
+                      payMethodResponse:
+                        isRedirect: string
+                        redirectMethod: string
+                        termUrl: string
+                        redirectParam: {}
+                        codeUrl: string
+                      transAmt: string
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+      x-internal: false
+  
+  /api/mapi/v1/payments/open/api/cashier:
+    post:
+      tags:
+        - 收单
+      summary: 消费-收银台
+      description: 发起消费交易，消费成功时会产生实际扣款。本接口用于收银台支付交易请求。    
+      operationId: post-api-mapi-v1-payments-open-api-cashier
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutPay'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayResponse'
+        '400':
+          description: Bad Request（请求参数错误、校验失败等）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'  
+              examples:
+                参数缺失或格式错误:
+                  value:
+                    isSuccess: false
+                    errCode: "00000002"
+                    errMessage: "必填参数 merchantOrderId 缺失"
+                    status: "FAIL"
+                    traceId: "33fae7b7aed1233f"
+        '401':
+          description: Bad Request（请求参数错误、校验失败等）
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BaseResponse'  
+              examples:
+                签名验证失败:
+                  value:
+                    isSuccess: false
+                    errCode: "00000002"
+                    errMessage: "签名验证失败"
+                    status: "FAIL"
+                    traceId: "33fae7b7aed1233f"
+              # examples:
+              #   Example 1:
+              #     value:
+              #       isSuccess: true
+              #       errCode: string
+              #       errMessage: string
+              #       status: string
+              #       traceId: string
+              #       data:
+              #         orderId: string
+              #         merchantNo: string
+              #         merchantOrderId: string
+              #         currency: string
+              #         payMethodResponse:
+              #           isRedirect: string
+              #           redirectMethod: string
+              #           termUrl: string
+              #           redirectParam: {}
+              #           codeUrl: string
+              #         transAmt: string
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/preAuth:
+    post:
+      tags:
+        - 收单
+      summary: 预授权
+      operationId: post-api-mapi-v1-payments-open-api-preAuth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pay'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PayResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: Development server
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: Live server
+  /api/mapi/v1/payments/open/api/query:
+    post:
+      tags:
+        - 收单
+      summary: 交易查询
+      operationId: post-api-mapi-v1-payments-open-api-query
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QueryResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/voids:
+    post:
+      tags:
+        - 收单
+      summary: 撤销
+      operationId: post-api-mapi-v1-payments-open-api-voids
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoidsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoidsResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/refund:
+    post:
+      tags:
+        - 收单
+      summary: 退款
+      operationId: post-api-mapi-v1-payments-open-api-refund
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VoidsRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VoidsResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: Development server
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/transfer:
+    post:
+      tags:
+        - 收单
+      summary: 转账
+      operationId: post-api-mapi-v1-payments-open-api-transfer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/transfer/query:
+    post:
+      tags:
+        - 收单
+      summary: 转账查询
+      operationId: post-api-mapi-v1-payments-open-api-transfer-query
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferQueryRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/merchant/open/api/file/upload:
+    post:
+      tags:
+        - 商户管理
+      summary: 文件上传
+      operationId: post-api-mapi-v1-merchant-open-api-file-upload
+      parameters:
+        - name: charset
+          in: query
+          description: 字符编码
+          required: true
+          schema:
+            type: string
+        - name: merchantId
+          in: query
+          description: 商户号
+          required: true
+          schema:
+            type: string
+        - name: requestTime
+          in: query
+          description: 请求时间
+          required: true
+          schema:
+            type: string
+        - name: signType
+          in: query
+          description: 签名类型
+          required: true
+          schema:
+            type: string
+        - name: transType
+          in: query
+          description: 交易类型
+          required: true
+          schema:
+            type: string
+        - name: version
+          in: query
+          description: 版本
+          required: true
+          schema:
+            type: string
+        - name: fileMd5
+          in: query
+          schema:
+            type: string
+        - name: fileType
+          in: query
+          required: true
+          deprecated: false
+          schema:
+            type: string
+            enum:
+              - SUBMERCHANT_REGISTRATION_00
+              - SUBMERCHANT_REGISTRATION_01
+              - SUBMERCHANT_REGISTRATION_02
+              - SUBMERCHANT_REGISTRATION_03
+        - name: file
+          in: query
+          required: true
+          schema: {}
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                fileMd5:
+                  type: string
+                fileType:
+                  type: string
+                file:
+                  type: string
+                  contentMediaType: application/octet-stream
+      responses: {}
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: Development server
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /v1/merchant/open/api/registration:
+    post:
+      tags:
+        - 商户管理
+      summary: 商户注册
+      operationId: post-v1-merchant-open-api-registration
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /v1/merchant/open/api/inquiryRegistrationStatus:
+    post:
+      tags:
+        - 商户管理
+      summary: 查询商户注册状态
+      operationId: post-v1-merchant-open-api-inquiryRegistrationStatus
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegistrationQueryRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationQueryResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/download:
+    post:
+      tags:
+        - 文件下载
+      summary: 文件下载
+      operationId: post-api-mapi-v1-payments-open-api-download
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportDownloadRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportDownloadResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/weChatPay/jsapi/authorize:
+    get:
+      tags:
+        - 其他交易类型
+      summary: 获取微信openid
+      description: |
+        1. 商户使用JSAPI支付前，需要先调用此接口获取微信openid
+        2. 通过网页授权接口获取openid
+        3. JSAPI支付时需要传入openid
+        ## 注意
+        - 该方法需要使用微信内部请求。
+        - 需要传入接收openid的地址,该地址必须是GET方式接收。
+      operationId: get-api-mapi-v1-weChatPay-jsapi-authorize
+      parameters:
+        - name: redirectUri
+          in: query
+          description: "授权后重定向的回调链接地址， 请使用 urlEncode 对链接进行处理\t"
+          required: true
+          schema:
+            type: string
+            format: uri
+            examples:
+              - 'https://www.qq.com'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/x-www-form-urlencoded:
+              schema:
+                type: object
+                properties:
+                  openid:
+                    type: string
+                    description: 微信的openid值
+                    examples:
+                      - oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+                  errCode:
+                    type: string
+                    description: 响应编码
+                    examples:
+                      - '00000000'
+                  errMessage:
+                    type: string
+                    description: 响应说明
+                    examples:
+                      - 交易成功
+                required:
+                  - openid
+                  - errCode
+                  - errMessage
+      security: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/preAuthComplete:
+    post:
+      tags:
+        - 其他交易类型
+      summary: 预授权完成
+      operationId: post-api-mapi-v1-payments-open-api-preAuthComplete
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreAuthCompleteRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreAuthCompleteResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/preAuthVoid:
+    post:
+      tags:
+        - 其他交易类型
+      summary: 预授权撤销
+      operationId: post-api-mapi-v1-payments-open-api-preAuthVoid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreAuthVoidRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreAuthVoidResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/paymentOrderPay:
+    post:
+      tags:
+        - 付款
+      summary: 申请付款
+      operationId: post-api-mapi-paymentOrderPay
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderPayRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderPayResponse'
+              examples:
+                success:
+                  summary: 成功示例
+                  value:
+                    msg: "Success."
+                    code: "00000000"
+                    data:
+                      tradeNo: "20220429052556PO71330000270184"
+                      outTradeNo: "ORDER123456"
+                      status: "success"
+                error1:
+                  summary: 异常示例
+                  value:
+                    msg: "The payment account info format is incorrect."
+                    code: "PARAMS_INVALID"
+                error2:
+                  summary: 异常示例2
+                  value:
+                    msg: "The targetOrg is incorrect."
+                    code: "PARAMS_INVALID"
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+
+  /api/mapi/v1/payments/open/api/paymentOrderQry:
+    post:
+      tags:
+        - 付款
+      summary: 付款查询
+      operationId: post-api-mapi-paymentOrderQry
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderQryRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOrderQryResponse'
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  /api/mapi/v1/payments/open/api/currentBalanceQuery:
+    post:
+      summary: 实时余额查询
+      tags:
+        - 多币种资金管理
+      operationId: post-aggregate-pay-api-gateway-currentBalanceQuery
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CurrentBalanceQueryRequest'
+           
+      responses:
+        '200':
+          description: 查询成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CurrentBalanceQueryResponse'
+              # example:
+              #   msg: ""
+              #   code: APPLY_SUCCESS
+              #   data:
+              #     accountRealTimeTypes:
+              #       - balance: 0.59
+              #         accountType: DISBURSEMENT
+              #         currency: AED
+              #       - balance: 776.34
+              #         accountType: DISBURSEMENT
+              #         currency: USD
+              #       # ... 其他账户
+              #     inquiryTime: "2023-03-30T06:15:22.096Z"
+      security:
+        - signature: []
+      servers:
+        - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+          description: 开发环境
+        - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+          description: 正式生产环境
+  # /付款结果通知:
+  #   post:
+  #     tags:
+  #       - 付款
+  #     summary: 付款结果通知
+  #     description: |
+  #       *<strong><span style={{ color: 'red'}}>注意：此接口为平台主动推送,商户无需主动调用</span></strong>*
+  #       支付平台会在付款状态变更后，通过POST请求异步通知至您在后台配置的回调地址。
+  #     # operationId: post-api-mapi-disbursementResultNotify
+  #     operationId: post-api-mapi-disbursementResultNotify
+  #     requestBody:
+  #       content:
+  #         application/json:
+  #           schema:
+  #             $ref: '#/components/schemas/DisbursementResultNotifyRequest'
+  #     responses:
+  #       '200':
+  #         description: OK
+  #         content:
+  #           application/json:
+  #             schema:
+  #               $ref: '#/components/schemas/DisbursementResultNotifyResponse'
+  #             examples:
+  #               success:
+  #                 summary: 成功示例
+  #                 value:
+  #                   msg: "Success"
+  #                   code: "00000000"
+  #               error:
+  #                 summary: 异常示例
+  #                 value:
+  #                   bizCode: "9998"
+  #                   message: "data is invalid"
+  #     security:
+  #       - signature: []
+  #     # servers:
+  #     #   - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+  #     #     description: 开发环境
+  #     #   - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+  #     #     description: 正式生产环境
+
+  
+webhooks:
+  fifth:
+    post:
+      tags:
+        - 通知
+      summary: 消费通知
+      description: '当消费成功后，通过开发者webhook配置，开发平台会发送通知给商户，当接受不成功或者发送失败时, 会重发8次, 时间间隔为5s,20s,1m,5m,30m,2h,24h'
+      parameters:
+        # - name: X-PD-NOTIFICATION-CATAGORY
+        #   in: header
+        #   description: 通知种类
+        #   required: true
+        #   schema:
+        #     const: GlobalAccount
+        #     examples:
+        #       - GlobalAccount
+        #   examples:
+        #     default:
+        #       value: GlobalAccount
+        # - name: X-PD-NOTIFICATION-TYPE
+        #   in: header
+        #   description: 通知子类
+        #   required: true
+        #   schema:
+        #     const: settle
+        #     examples:
+        #       - settle
+        #   examples:
+        #     default:
+        #       value: settle
+        - name: signature
+          in: header
+          description: '使用平台私钥对requestBody做了加签, 请使用平台公钥对requestBody做签名验证'
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhooksRequest'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WebhooksResponse'
+      security:
+        - signature: []
+  paymentAdvice‌:
+    post:
+      tags:
+        - 付款
+      summary: 付款结果通知
+      description: '当付款成功后，通过开发者webhook配置，开发平台会发送通知给商户，当接受不成功或者发送失败时, 会重发8次, 时间间隔为5s,20s,1m,5m,30m,2h,24h'
+      parameters:
+        - name: signature
+          in: header
+          description: '使用平台私钥对requestBody做了加签, 请使用平台公钥对requestBody做签名验证'
+          required: true
+          schema:
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentOrderQryResponse'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DisbursementResultNotifyResponse'
+              examples:
+                success:
+                  summary: 成功示例
+                  value:
+                    errMessage: "成功"
+                    errCode: "00000000"
+                # error:
+                #   summary: 异常示例
+                #   value:
+                #     errMessage: "失败"
+                #     errCode: "00000000"
+      security:
+        - signature: []
+      # servers:
+      #   - url: 'https://mpgwpre.payallglobal.com/mp-gateway/'
+      #     description: 开发环境
+      #   - url: 'https://mpgw.payallglobal.com/mp-gateway/'
+      #     description: 正式生产环境
+tags:
+  - name: 收单
+  - name: 其他交易类型
+  - name: 商户管理
+  - name: 文件下载
+  - name: 付款
+components:
+  securitySchemes:
+    signature:
+      type: apiKey
+      description: |-
+        Example: MIIEpQIBAAKCAQEA...（Base64编码的签名字符串）
+        ## 加签
+        加签是开放平台和商户对于交互消息完整性的校验。加签行为主要发生两个部分：
+        1. 商户服务器端针对向PayAllGlobal开放平台发送的请求报文进行加签；
+        2. PayAllGlobal开放平台针对通知商户的异步消息进行加签。
+        PayAllGlobal平台要求使用 RSA 私钥进行加签， 使用 RSA 公钥进行验签。 因此，在以上两部分描述的交互中， 存在商户公私钥、PayAllGlobal 公私钥，开发者需要使用商户私钥，对第一部分报文进行加签，使用 PayAllGlobal 公钥对第二部分消息进行验签。
+        ### 加签规则如下: 
+        使用商户私钥对请求体进行 SHA256withRSA 签名后，再进行 Base64 编码的结果。
+        1. 使用 商户私钥对待 `request.body` 进行签名（SHA256WithRSA 计算原始数据的SHA-256哈希值。 使用私钥对哈希值进行签名，即使用私钥对哈希值进行RSA加密。此时得到的加密结果就是数字签名。）；
+        ```java
+        Signature signature = Signature.getInstance("SHA256withRSA");
+        signature.initSign(privateKey);
+        // 计算 SHA256withRSA 签名时，需要以 utf-8 的编码转换 byte 流，否则可能导致含中文参数的签名计算不正确
+        signature.update(request.body);
+        byte[] signedHash = signature.sign();
+        ```
+        2. 将加签内容进行 Base64 编码；
+        ```java
+        String signature = Base64.getEncoder().encodeToString(signedHash);
+
+        ```
+        3. 将编码后的内容放在请求头部 signature 参数中。
+        注意，加签是对 request.body 进行签名，当查询等 request.body 为空时，则无需加签。
+      name: signature
+      in: header
+  responses:
+    PayResponse:
+      description: ''
+    WebhooksResponse:
+      description: ''
+  schemas:
+    Pay:
+      title: Pay
+      examples:
+        - charset: UTF-8
+          version: 2.0.0
+          transType: PAY
+          accessType: s2s
+          signType: RSA
+          memberId: '2023010558663764'
+          merchantId: '2023010558663764'
+          threeDsType: '2.0'
+          deviceChannel: string
+          transChannel: WEIXIN
+          transTimeout: string
+          carrierId: carrierId
+          currency: USD
+          transAmt: '20.01'
+          goodsName: Iphone15
+          dcc: DCC
+          notifyUrl: 'http://example.com'
+          redirectUrl: 'http://www.gogole.com'
+          merchantOrderId: '20230424141154'
+          customerIp: 18.277.26.154
+          payMode: QRCODE
+          payMethodInfo:
+            cardNo: 444433******1111
+            expirationMonth: '01'
+            expirationYear: '2026'
+            cvv: '123'
+            firstName: Bren
+            lastName: Qiu
+            phone: '18817536697'
+          merchantOrderTime: '2019-08-24T14:15:22Z'
+          osType: IOS
+          merchantRegion: US
+          authCode: '133788758877188822'
+          appId: wxd678efh567hg6787
+          openId: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          reqReserved: reqReserved
+          reserved: reserved
+          buyerId: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          address:
+            zipCode: '344104'
+            region: US
+            city: ShangHai
+            state: ShangHai
+            phone: '18817536697'
+            email: string
+            address1: Lou Lan street
+            address2: Lou Lan street 2
+          customer:
+            address:
+              zipCode: '344104'
+              region: US
+              city: ShangHai
+              state: ShangHai
+              phone: '18817536697'
+              email: string
+              address1: Lou Lan street
+              address2: Lou Lan street 2
+            certificate:
+              number: string
+              type: string
+          subMerchantId: string
+          userAgent: string
+          goods:
+            - referenceGoodsId: M1006
+              goodsName: 单品惠-6
+              goodsCategory: '1001'
+              goodsQuantity: '100'
+              goodsUnitAmount: '100.01'
+          store:
+            storeTerminalId: '0001'
+          browserInfo:
+            acceptHeader: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36'
+            javaEnabled: 'true'
+            language: en-US
+            colorDepth: '160'
+            screenHeight: '1024'
+            screenWidth: '648'
+            browserTz: string
+            browserIp: 8.8.8.8
+            userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36'
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            threeDsType:
+              type: string
+              description: 使用3d交易必传(示例值 1.0 2.0)
+              examples:
+                - '2.0'
+            deviceChannel:
+              type: string
+              description: 设备渠道
+            transChannel:
+              type: string
+              enum:
+                - WEIXIN
+                - UNIONPAY
+                - ALIPAY_CN
+                - ALIPAY_HK
+                - GCASH
+                - BPI
+                - TNG
+                - BOOST
+                - DANA
+                - KAKAOPAY
+                - TRUEMONEY
+                - BRAZIL_PIX
+                - Ewallet_PicPay
+                - Khipu
+                - RABBIT_LINE_PAY
+                - ALIPAY_INSTORE
+                - NAVERPAY
+                - TOSSPAY
+                - MAYA
+                - BILLEASE
+                - GoPay
+                - OVO
+                - DOKU
+                - Dragonpay
+                - Konbini
+                - PayEasy
+                - GrabPay
+                - PAYCO
+                - MPAY
+                - PROMPT_PAY
+                - HIPAY
+                - TINABA
+                - KREDIVO_ID
+                - AKULAKU_PAYLATER
+                - KPLUS
+                - QRPH
+                - BANK_TRANSFER
+                - KOREAN_CARDS
+              description: 支付渠道
+            transTimeout:
+              type: string
+              description: '订单有效时长(整数格式 单位:分钟)'
+            carrierId:
+              type: string
+              description: 发生交易的网站域名或者APP名称
+              examples:
+                - carrierId
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              examples:
+                - USD
+            transAmt:
+              type: string
+              description: 订单金额 请按照4217币种的最小单位传递 eg.(CNY) 110.86  (JPY) 1110【创建token快捷支付时，金额为0代表只创建令牌，非0代表创建令牌并支付】
+              examples:
+                - '20.01'
+            goodsName:
+              type: string
+              description: "商品名称,多个商品 用\";\"隔开\t"
+              examples:
+                - Iphone15
+            dcc:
+              type: string
+              description: 交易是否走DCC 传送：dcc
+              examples:
+                - DCC
+            notifyUrl:
+              type: string
+              description: 异步通知地址
+              format: uri
+              minLength: 10
+              maxLength: 200
+            redirectUrl:
+              type: string
+              description: 前台回调地址
+              examples:
+                - 'http://www.gogole.com'
+            merchantOrderId:
+              type: string
+              description: 商户订单号
+              examples:
+                - '20230424141154'
+            customerIp:
+              type: string
+              description: 用户ip
+              examples:
+                - 18.277.26.154
+            payMode:
+              type: string
+              enum:
+                - QRCODE
+                - MICROPAY
+                - JSAPI
+                - MINIPROGRAM
+                - APP
+                - H5
+                - 3D
+                - FIXEDCODE
+              description: |
+                交易类型
+                更多描述参考 [支付方式](api#/#支付方式)
+              default: QRCODE
+              examples:
+                - QRCODE
+            payMethodInfo:
+              $ref: '#/components/schemas/PayMethodInfo'
+            merchantOrderTime:
+              type: string
+              description: 商户订单时间
+              format: date-time
+            osType:
+              type: string
+              description: 手机操作系统类型(支付类型为APP时必传)
+              examples:
+                - IOS
+            merchantRegion:
+              type: string
+              description: 商户所在地区
+              examples:
+                - US
+            authCode:
+              type: string
+              description: "授权码(支付渠道为WEIXIN且支付类型为MICROPAY时需传值)\t"
+              examples:
+                - '133788758877188822'
+            appId:
+              type: string
+              description: 公众账号ID
+              examples:
+                - wxd678efh567hg6787
+            openId:
+              type: string
+              description: 应用内用户ID
+              examples:
+                - oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+            reqReserved:
+              type: string
+              description: 商户扩展字段
+              examples:
+                - reqReserved
+            reserved:
+              type: string
+              description: 保留字段
+              examples:
+                - reserved
+            buyerId:
+              type: string
+              description: 商户用户ID(支付渠道为BRAZIL_PIX必传)
+              examples:
+                - oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+            address:
+              $ref: '#/components/schemas/Address'
+            customer:
+              $ref: '#/components/schemas/Customer'
+            subMerchantId:
+              type: string
+            userAgent:
+              type: string
+            goods:
+              type: array
+              items:
+                $ref: '#/components/schemas/Goods'
+            store:
+              $ref: '#/components/schemas/Store'
+            browserInfo:
+              $ref: '#/components/schemas/BrowserInfo'
+          required:
+            - transChannel
+            - currency
+            - transAmt
+            - merchantOrderId
+            - payMode
+            - merchantOrderTime
+            - merchantRegion
+      x-User: null
+    APIPay:
+      title: Pay
+      examples:
+        - charset: UTF-8
+          version: "2.0.0"
+          transType: PAY
+          accessType: s2s
+          signType: RSA
+          merchantId: '2023010558663764'
+          transChannel: ALIPAY_CN
+          transAmt: "5.67"
+          currency: USD
+          merchantOrderId: '20230424141154'
+          merchantOrderTime: "2025-10-24T15:00:00.500+08:00"
+          goodsName: "商品名称,多个商品 用\";\"隔开"
+          carrierId: "测试"
+          deviceChannel: "PC/IOS/Android"
+          payMode: H5
+          merchantRegion: HK
+          transTimeout: 20
+          redirectUrl: "https://dash.proxy302.com/charge"
+          notifyUrl: "https://dash-api.proxy302.com/api/webhook/chinagpay_alipay"
+      allOf:
+        - $ref: '#/components/schemas/APIBaseRequest'
+        - type: object
+          properties:
+            deviceChannel:
+              type: string
+              description: 设备渠道
+            transChannel:
+              type: string
+              enum:
+                - WEIXIN
+                - UNIONPAY
+                - ALIPAY_CN
+                - ALIPAY_HK
+                - GCASH
+                - BPI
+                - TNG
+                - BOOST
+                - DANA
+                - KAKAOPAY
+                - TRUEMONEY
+                - BRAZIL_PIX
+                - Ewallet_PicPay
+                - Khipu
+                - RABBIT_LINE_PAY
+                - ALIPAY_INSTORE
+                - NAVERPAY
+                - TOSSPAY
+                - MAYA
+                - BILLEASE
+                - GoPay
+                - OVO
+                - DOKU
+                - Dragonpay
+                - Konbini
+                - PayEasy
+                - GrabPay
+                - PAYCO
+                - MPAY
+                - PROMPT_PAY
+                - HIPAY
+                - TINABA
+                - KREDIVO_ID
+                - AKULAKU_PAYLATER
+                - KPLUS
+                - QRPH
+                - BANK_TRANSFER
+                - KOREAN_CARDS
+              description: 支付渠道，详见[支付渠道列表](https://docs.payallglobal.com/developers/start/payMethod)
+            transTimeout:
+              type: number
+              description: '订单有效时长(整数格式 单位:分钟)'
+              examples:
+                - 20
+            carrierId:
+              type: string
+              description: 发生交易的网站域名或者APP名称
+              examples:
+                - 跨境
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              examples:
+                - USD
+            transAmt:
+              type: string
+              description: 订单金额 请按照4217币种的最小单位传递 eg.(CNY) 110.86  (JPY) 1110【创建token快捷支付时，金额为0代表只创建令牌，非0代表创建令牌并支付】
+              examples:
+                - '20.01'
+            goodsName:
+              type: string
+              description: "商品名称,多个商品 用\";\"隔开\t"
+              examples:
+                - Iphone15
+            notifyUrl:
+              type: string
+              description: 异步通知地址
+              format: uri
+              minLength: 10
+              maxLength: 200
+            redirectUrl:
+              type: string
+              description: 前台回调地址
+              examples:
+                - 'http://www.gogole.com'
+            merchantOrderId:
+              type: string
+              description: 商户订单号
+              examples:
+                - '20230424141154'
+            payMode:
+              type: string
+              enum:
+                - QRCODE
+                - MICROPAY
+                - JSAPI
+                - MINIPROGRAM
+                - APP
+                - H5
+                - 3D
+                - FIXEDCODE
+              description: |
+                交易类型
+              default: QRCODE
+              examples:
+                - QRCODE
+            merchantOrderTime:
+              type: string
+              description: 请求时间（ISO 8601 格式，带时区）
+              format: date-time
+              example: "2025-10-24T15:00:00.500+08:00"
+            merchantRegion:
+              type: string
+              description: 商户所在地区
+              examples:
+                - US
+
+          required:
+            - transChannel
+            - currency
+            - transAmt
+            - merchantOrderId
+            - payMode
+            - merchantOrderTime
+            - merchantRegion
+            - transTimeout
+            - carrierId
+            - goodsName
+      x-User: null
+    CheckoutPay:
+      title: Pay
+      examples:
+        - charset: UTF-8
+          version: 2.0.0
+          transType: PAY
+          accessType: s2s
+          signType: RSA
+          memberId: '2023010558663764'
+          merchantId: '2023010558663764'
+          # threeDsType: '2.0'
+          deviceChannel: Brower
+          # transChannel: WEIXIN
+          transTimeout: 10
+          carrierId: '跨境'
+          currency: USD
+          transAmt: '20.01'
+          goodsName: Iphone15
+          dcc: dcc
+          notifyUrl: 'https://mpgwdev.payallglobal.com/mp-gateway/api/mapi/v1/payments/open/api/unionPayTest1111'
+          redirectUrl: 'https://mpgwdev.payallglobal.com/mp-gateway/api/mapi/v1/payments/open/api/unionPayTest'
+          merchantOrderId: '20230424141154'
+          # customerIp: 18.277.26.154
+          # payMode: QRCODE
+          payMethodInfo:
+            cardNo: 444433******1111
+            expirationMonth: '01'
+            expirationYear: '2026'
+            cvv: '123'
+            firstName: Bren
+            lastName: Qiu
+            phone: '18817536699'
+          merchantOrderTime: '2025-10-24T15:00:00.500+08:00'
+          # osType: IOS
+          merchantRegion: US
+          # authCode: '133788758877188822'
+          # appId: wxd678efh567hg6787
+          # openId: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          reqReserved: reqReserved
+          reserved: reserved
+          # buyerId: oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+          # address:
+          #   zipCode: '344104'
+          #   region: US
+          #   city: ShangHai
+          #   state: ShangHai
+          #   phone: '18817536697'
+          #   email: string
+          #   address1: Lou Lan street
+          #   address2: Lou Lan street 2
+          # customer:
+          #   address:
+          #     zipCode: '344104'
+          #     region: US
+          #     city: ShangHai
+          #     state: ShangHai
+          #     phone: '18817536697'
+          #     email: string
+          #     address1: Lou Lan street
+          #     address2: Lou Lan street 2
+          #   certificate:
+          #     number: string
+          #     type: string
+          subMerchantId: '2258484869050'
+          # userAgent: string
+          goods:
+            - referenceGoodsId: M1006
+              goodsName: 单品惠-6
+              goodsCategory: '1001'
+              goodsQuantity: '100'
+              goodsUnitAmount: 
+                currency: php
+                value: '100.01'
+          # store:
+          #   storeTerminalId: '0001'
+          # browserInfo:
+          #   acceptHeader: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36'
+          #   javaEnabled: 'true'
+          #   language: en-US
+          #   colorDepth: '160'
+          #   screenHeight: '1024'
+          #   screenWidth: '648'
+          #   browserTz: string
+          #   browserIp: 8.8.8.8
+          #   userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36'
+          shippingInfo:
+            firstName: "James"
+            lastName: "Smith"
+            phoneNo: "903124360628"
+            email: "James@example.com"
+            address1: "GOLGELI SOKAK NO.34, 06700"
+            city: "GAZIOSMANPASA/ANKAR"
+            country: "TR"
+            zipCode: "06700"
+
+          billingInfo:
+            firstName: "James"
+            lastName: "Smith"
+            phoneNo: "903124360628"
+            email: "James@example.com"
+            address1: "GOLGELI SOKAK NO.34, 06700"
+            city: "GAZIOSMANPASA/ANKAR"
+            country: "TR"
+            zipCode: "06700"
+
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            # threeDsType:
+            #   type: string
+            #   description: 使用3d交易必传(示例值 1.0 2.0)
+            #   examples:
+            #     - '2.0'
+            deviceChannel:
+              type: string
+              description: 设备渠道
+              examples:
+                - Brower
+            transChannel:
+              type: string
+              enum:
+                - "WEIXIN: 微信支付"
+                - "UNIONPAY: 银联"
+                - "ALIPAY_CN: 支付宝（大陆）"
+                - "ALIPAY_HK: 支付宝（香港）"
+                - "GCASH: GCash"
+                - "BPI: BPI"
+                - "TNG: Touch 'n Go"
+                - "BOOST: Boost"
+                - "DANA: DANA"
+                - "KAKAOPAY: KakaoPay"
+                - "TRUEMONEY: TrueMoney"
+                - "BRAZIL_PIX: PIX"
+                - "Ewallet_PicPay: PicPay"
+                - "Khipu: Khipu"
+                - "RABBIT_LINE_PAY: Rabbit LINE Pay"
+                - "ALIPAY_INSTORE: 支付宝扫码支付"
+                - "NAVERPAY: Naver Pay"
+                - "TOSSPAY: Toss Pay"
+                - "MAYA: Maya"
+                - "BILLEASE: Billease"
+                - "GoPay: GoPay"
+                - "OVO: OVO"
+                - "DOKU: DOKU"
+                - "Dragonpay: Dragonpay"
+                - "Konbini: 便利店支付"
+                - "PayEasy: PayEasy"
+                - "GrabPay: GrabPay"
+                - "PAYCO: PAYCO"
+                - "MPAY: mPAY"
+                - "PROMPT_PAY: PromptPay"
+                - "HIPAY: HiPay"
+                - "TINABA: Tinaba"
+                - "KREDIVO_ID: Kredivo"
+                - "AKULAKU_PAYLATER: Akulaku PayLater"
+                - "KPLUS: K PLUS"
+                - "QRPH: QRPH"
+                - "BANK_TRANSFER: 银行转账"
+                - "KOREAN_CARDS: 韩国信用卡"
+              description: 支付渠道，详见[支付渠道列表](https://docs.payallglobal.com/developers/start/payMethod)
+            transTimeout:
+              type: number
+              description: '订单有效时长(整数格式 单位:分钟),示例值(10)'
+              examples:
+                - 10
+            carrierId:
+              type: string
+              description: 发生交易的网站域名或者APP名称,示例值(跨境)
+              examples:
+                - '跨境'
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              minLength: 3
+              maxLength: 3
+              examples:
+                - USD
+            transAmt:
+              type: string
+              description: 订单金额 请按照4217币种的最小单位传递 eg.(CNY) 110.86  (JPY) 1110【创建token快捷支付时，金额为0代表只创建令牌，非0代表创建令牌并支付】
+              examples:
+                - '20.01'
+            goodsName:
+              type: string
+              description: "商品或订单的名称,多个名称之间用\";\"隔开\t"
+              examples:
+                - "Iphone15;Macbook Pro"
+            dcc:
+              type: string
+              description: 交易是否走DCC 传送：dcc
+              examples:
+                - dcc
+            notifyUrl:
+              type: string
+              description: 异步通知地址
+              format: uri
+              minLength: 10
+              maxLength: 200
+              examples:
+                - 'https://mpgwdev.payallglobal.com/mp-gateway/api/mapi/v1/payments/open/api/unionPayTest1111'
+            redirectUrl:
+              type: string
+              description: 前台回调地址
+              format: uri
+              examples:
+                - 'https://mpgwdev.payallglobal.com/mp-gateway/api/mapi/v1/payments/open/api/unionPayTest'
+            merchantOrderId:
+              type: string
+              description: 商户订单号，商户生成的唯一订单号。
+              examples:
+                - '20230424141154'
+            customerIp:
+              type: string
+              description: 用户ip
+              examples:
+                - 18.277.26.154
+            # payMode:
+            #   type: string
+            #   enum:
+            #     - "QRCODE: 二维码支付"
+            #     - "MICROPAY: 付款码支付（刷码支付）"
+            #     - "JSAPI: 公众号支付（JSAPI）"
+            #     - "MINIPROGRAM: 小程序支付"
+            #     - "APP: App 支付"
+            #     - "H5: H5 支付（网页支付）"
+            #     - "3D: 3D 验证支付"
+            #     - "FIXEDCODE: 固定码支付"
+            #   description: |
+            #     交易类型
+                
+            #   default: QRCODE
+            #   examples:
+            #     - QRCODE
+            payMethodInfo:
+              $ref: '#/components/schemas/PayMethodInfo'
+            merchantOrderTime:
+              type: string
+              description: 请求时间（ISO 8601 格式，带时区）
+              format: date-time
+              example: "2025-10-24T15:00:00.500+08:00"
+            osType:
+              type: string
+              description: 手机操作系统类型(支付类型为APP时必传)
+              examples:
+                - IOS
+            merchantRegion:
+              type: string
+              description: 商户所在地区国家代码
+              examples:
+                - US
+            authCode:
+              type: string
+              description: "授权码(支付渠道为WEIXIN且支付类型为MICROPAY时需传值)\t"
+              examples:
+                - '133788758877188822'
+            appId:
+              type: string
+              description: 公众账号ID
+              examples:
+                - wxd678efh567hg6787
+            openId:
+              type: string
+              description: 应用内用户ID
+              examples:
+                - oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+            reqReserved:
+              type: string
+              description: 商户备注扩展字段
+              examples:
+                - 备注扩展
+            reserved:
+              type: string
+              description: 备注字段
+              examples:
+                - 备注
+            # buyerId:
+            #   type: string
+            #   description: 商户用户ID(支付渠道为BRAZIL_PIX必传)
+            #   examples:
+            #     - oUpF8uMuAJO_M2pxb1Q9zNjWeS6o
+            # address:
+            #   $ref: '#/components/schemas/Address'
+            # customer:
+            #   $ref: '#/components/schemas/Customer'
+            subMerchantId:
+              description: 商户子商户号
+              type: string
+              examples:
+                - '20230424141154'
+            # userAgent:
+            #   type: string
+            goods:
+              type: array
+              items:
+                $ref: '#/components/schemas/Goods'
+            # store:
+            #   $ref: '#/components/schemas/Store'
+            # browserInfo:
+            #   $ref: '#/components/schemas/BrowserInfo'
+            shippingInfo:
+              $ref: '#/components/schemas/ShippingInfo'
+            billingInfo:
+              $ref: '#/components/schemas/BillingInfo'
+          required:
+            - transTimeout
+            - carrierId
+            - currency
+            - transAmt
+            - merchantOrderId
+            - merchantOrderTime
+            - merchantRegion
+      x-User: null
+    PayBaseRequest:
+      type: object
+      description: 支付查询基础请求对象
+      properties:
+        charset:
+          type: string
+          description: 交互数据的编码【utf-8】
+          default: UTF-8
+          example: "utf-8"
+        # outTradeNo:
+        #   type: string
+        #   description: 商户订单号
+        #   example: "394916B2ADFD4D6CAD6CC624C88990D0"
+        memberId:
+          type: string
+          description: "机构号"
+          example: "2022000000008454"
+        merchantId:
+          type: string
+          description: "商户号"
+          example: "2022000000008454"
+        requestTime:
+          type: string
+          format: date-time
+          description: 请求时间（ISO 8601 格式，带时区）
+          example: "2025-10-24T15:00:00.500+08:00"
+        signType:
+          type: string
+          description: 报文签名类型
+          example: "RSA"
+        transType:
+          type: string
+          description: 交易类型
+          enum:
+            - PAY
+            - CREDIT_CARD
+            - 3D_PREAUTH_VOIDS
+            - 3D_PREAUTH_COMPLETION
+            - REFUND
+            - VOIDS
+            - QUERY
+            - TRANSFER
+            - DOWNLOAD
+            - REGISTRATION
+            - FILEUPLOAD
+            - INQUIRYREGISTRATIONSTATUS
+            - AUTHORIZE
+          example: "PAY"
+        version:
+          type: string
+          description: "接口版本，当前版本为【2.0.0】,目前只能传2.0.0，不能不传"
+          example: "2.0.0"
+      required:
+        - charset
+        - outTradeNo
+        - memberId
+        - merchantId
+        - requestTime
+        - signType
+        - transType
+        - version
+    BaseRequest:
+      type: object
+      properties:
+        charset:
+          type: string
+          description: 交互数据的编码【utf-8】
+          default: UTF-8
+          examples:
+            - UTF-8
+        version:
+          type: string
+          description: "接口版本，当前版本为【2.0.0】,目前只能传2.0.0，不能不传\t"
+          examples:
+            - 2.0.0
+        transType:
+          type: string
+          enum:
+            - "PAY: 消费支付"
+            - "CREDIT_CARD: 信用卡支付"
+            - "3D_PREAUTH_VOIDS: 3D 预授权撤销"
+            - "3D_PREAUTH_COMPLETION: 3D 预授权完成"
+            - "REFUND: 退款"
+            - "VOIDS: 撤销"
+            - "QUERY: 查询"
+            - "TRANSFER: 转账"
+            - "DOWNLOAD: 文件下载"
+            - "REGISTRATION: 商户注册"
+            - "FILEUPLOAD: 文件上传"
+            - "INQUIRYREGISTRATIONSTATUS: 查询注册状态"
+            - "AUTHORIZE: 授权"
+            - "CASHIER_PAY: 收银台支付"
+          description: 交易类型
+          default: PAY
+        accessType:
+          type: string
+          description: "接口接入类型，固定为服务端到服务端(s2s)模式"
+          default: s2s
+          examples:
+            - s2s
+        signType:
+          type: string
+          default: RSA
+          description: 报文签名类型，当前支持RSA。
+          examples:
+            - RSA
+        memberId:
+          type: string
+          description: "机构号，商户侧唯一标识"
+          examples:
+            - '2023010558663764'
+        merchantId:
+          type: string
+          description: "商户号，商户唯一标识"
+          examples:
+            - '2023010558663764'
+      required:
+        - charset
+        - version
+        - transType
+        - accessType
+        - signType
+        - memberId
+        - merchantId
+      x-examples:
+        Example 1:
+          charset: UTF-8
+          version: 2.0.0
+          transType: string
+          accessType: PAY
+          signType: RSA
+          memberId: stringstri
+          merchantId: stringstri  
+    APIBaseRequest:
+      type: object
+      properties:
+        charset:
+          type: string
+          description: 交互数据的编码【utf-8】
+          default: UTF-8
+          examples:
+            - UTF-8
+        version:
+          type: string
+          description: "接口版本，当前版本为【2.0.0】,目前只能传2.0.0，不能不传\t"
+          examples:
+            - 2.0.0
+        transType:
+          type: string
+          enum:
+            - PAY
+            - CREDIT_CARD
+            - 3D_PREAUTH_VOIDS
+            - 3D_PREAUTH_COMPLETION
+            - REFUND
+            - VOIDS
+            - QUERY
+            - TRANSFER
+            - DOWNLOAD
+            - REGISTRATION
+            - FILEUPLOAD
+            - INQUIRYREGISTRATIONSTATUS
+            - AUTHORIZE
+            - CASHIER_PAY
+          description: 交易类型
+          default: PAY
+        accessType:
+          type: string
+          description: "接口访问类型\t"
+          default: s2s
+          examples:
+            - s2s
+        signType:
+          type: string
+          description: 报文签名类型
+          examples:
+            - RSA
+        merchantId:
+          type: string
+          description: "商户号\t"
+          examples:
+            - '2023010558663764'
+      required:
+        - charset
+        - version
+        - transType
+        - accessType
+        - signType
+        - merchantId
+      x-examples:
+        Example 1:
+          charset: UTF-8
+          version: 2.0.0
+          transType: string
+          accessType: PAY
+          signType: RSA
+          merchantId: stringstri
+    BalanceBaseRequest:
+      type: object
+      properties:
+        charset:
+          type: string
+          description: 交互数据的编码【utf-8】
+          default: UTF-8
+          examples:
+            - UTF-8
+        version:
+          type: string
+          description: "接口版本，当前版本为【2.0.0】,目前只能传2.0.0，不能不传\t"
+          examples:
+            - 2.0.0
+        transType:
+          type: string
+          enum:
+            - PAY
+            - CREDIT_CARD
+            - 3D_PREAUTH_VOIDS
+            - 3D_PREAUTH_COMPLETION
+            - REFUND
+            - VOIDS
+            - QUERY
+            - TRANSFER
+            - DOWNLOAD
+            - REGISTRATION
+            - FILEUPLOAD
+            - INQUIRYREGISTRATIONSTATUS
+            - AUTHORIZE
+            - BALANCE_QUERY
+          description: 交易类型
+          default: BALANCE_QUERY
+        accessType:
+          type: string
+          description: "接口访问类型\t"
+          default: s2s
+          examples:
+            - s2s
+        signType:
+          type: string
+          description: 报文签名类型
+          examples:
+            - RSA
+        memberId:
+          type: string
+          description: "机构号\t"
+          examples:
+            - '2023010558663764'
+        merchantId:
+          type: string
+          description: "商户号\t"
+          examples:
+            - '2023010558663764'
+      required:
+        - charset
+        - version
+        - transType
+        - accessType
+        - signType
+        - memberId
+        - merchantId
+      x-examples:
+        Example 1:
+          charset: UTF-8
+          version: 2.0.0
+          transType: string
+          accessType: PAY
+          signType: RSA
+          memberId: stringstri
+          merchantId: stringstri
+    PayQryBaseRequest:
+      type: object
+      properties:
+        charset:
+          type: string
+          description: 交互数据的编码【utf-8】
+          default: UTF-8
+          examples:
+            - UTF-8
+        version:
+          type: string
+          description: "接口版本，当前版本为【2.0.0】,目前只能传2.0.0，不能不传\t"
+          examples:
+            - 2.0.0
+        transType:
+          type: string
+          enum:
+            - PAY
+            - CREDIT_CARD
+            - 3D_PREAUTH_VOIDS
+            - 3D_PREAUTH_COMPLETION
+            - REFUND
+            - VOIDS
+            - QUERY
+            - TRANSFER
+            - DOWNLOAD
+            - REGISTRATION
+            - FILEUPLOAD
+            - INQUIRYREGISTRATIONSTATUS
+            - AUTHORIZE
+          description: 交易类型
+          default: QUERY
+        accessType:
+          type: string
+          description: "接口访问类型\t"
+          default: s2s
+          examples:
+            - s2s
+        signType:
+          type: string
+          description: 报文签名类型
+          examples:
+            - RSA
+        memberId:
+          type: string
+          description: "机构号\t"
+          examples:
+            - '2023010558663764'
+        merchantId:
+          type: string
+          description: "商户号\t"
+          examples:
+            - '2023010558663764'
+        outTradeNo:
+          type: string
+          description: 原商户订单号
+          maxLength: 63
+          example: "outTradeNo16699809174221"
+      required:
+        - charset
+        - version
+        - transType
+        - accessType
+        - signType
+        - memberId
+        - merchantId
+      x-examples:
+        Example 1:
+          charset: UTF-8
+          version: 2.0.0
+          transType: string
+          accessType: PAY
+          signType: RSA
+          memberId: stringstri
+          merchantId: stringstri
+    PayMethodInfo:
+      type: object
+      properties:
+        cardNo:
+          type: string
+          description: "交易卡号\t"
+          examples:
+            - 444433******1111
+        expirationMonth:
+          enum:
+            - '01'
+            - '02'
+            - '03'
+            - '04'
+            - '05'
+            - '06'
+            - '07'
+            - '08'
+            - '09'
+            - 10
+            - 11
+            - 12
+          description: "卡片有效期月\t"
+          default: '01'
+          examples:
+            - '01'
+        expirationYear:
+          type: string
+          description: "卡片有效期年\t"
+          examples:
+            - '2026'
+        cvv:
+          type: string
+          description: "cvv\t"
+          examples:
+            - '123'
+        firstName:
+          type: string
+          description: "持卡人名,字母类型\t"
+          examples:
+            - Bren
+        lastName:
+          type: string
+          description: "持卡人姓,字母类型\t"
+          examples:
+            - Qiu
+        phone:
+          type: string
+          description: 手机号
+          examples:
+            - '18817536697'
+      x-examples:
+        Example 1:
+          cardNo: string
+          expirationMonth: string
+          expirationYear: string
+          cvv: string
+          firstName: string
+          lastName: string
+          phone: string
+    Address:
+      type: object
+      properties:
+        zipCode:
+          type: string
+          description: 邮编
+          examples:
+            - '344104'
+        region:
+          type: string
+          description: "地区码/国家 ISO 3166-1规范两位字母的国家代码\t"
+          examples:
+            - US
+        city:
+          type: string
+          description: 城市
+          examples:
+            - ShangHai
+        state:
+          type: string
+          description: 省份
+          examples:
+            - ShangHai
+        phone:
+          type: string
+          description: 手机
+          examples:
+            - '18817536697'
+        email:
+          type: string
+          description: "邮箱\t"
+        address1:
+          type: string
+          description: "地址\t"
+          examples:
+            - Lou Lan street
+        address2:
+          type: string
+          description: "地址\t"
+          examples:
+            - Lou Lan street 2
+      x-examples:
+        Example 1:
+          zipCode: string
+          region: string
+          city: string
+          state: string
+          phone: string
+          email: string
+          address1: string
+          address2: string
+    Customer:
+      type: object
+      properties:
+        address:
+          $ref: '#/components/schemas/Address'
+        certificate:
+          $ref: '#/components/schemas/Certificate'
+      x-examples:
+        Example 1:
+          address: string
+          certificate: string
+    Certificate:
+      type: object
+      title: Certificate
+      properties:
+        number:
+          type: string
+        type:
+          type: string
+    Goods:
+      type: object
+      properties:
+        referenceGoodsId:
+          type: string
+          description: "商品编号\t"
+          examples:
+            - M1006
+        goodsName:
+          type: string
+          description: "商品名称\t"
+          examples:
+            - 单品惠-6
+        goodsCategory:
+          type: string
+          description: "商品分类\t"
+          examples:
+            - '1001'
+        goodsQuantity:
+          type: string
+          description: "商品数量\t"
+          examples:
+            - '100'
+        goodsUnitAmount:
+          type: object
+          description: "商品单价\t"
+          properties:
+            currency:
+              type: string
+              description: "币种\t"
+              examples:
+                - php
+            value:
+              type: string
+              description: "金额\t"
+              examples:
+                - '100.01'
+          
+      x-examples:
+        Example 1:
+          referenceGoodsId: string
+          goodsName: string
+          goodsCategory: string
+          goodsQuantity: string
+          goodsUnitAmount: object
+    Store:
+      type: object
+      title: Store
+      properties:
+        storeTerminalId:
+          type: string
+          description: "店铺处理支付设备ID\t"
+          examples:
+            - '0001'
+    BrowserInfo:
+      type: object
+      properties:
+        acceptHeader:
+          type: string
+          description: "浏览器请求头\t"
+          examples:
+            - 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36'
+        javaEnabled:
+          type: string
+          description: "浏览器Java是否启用.javaEnabled属性\t"
+          examples:
+            - 'true'
+        language:
+          type: string
+          description: "浏览器语言navigator\t"
+          examples:
+            - en-US
+        colorDepth:
+          type: string
+          description: "浏览器像素screen.colorDepth属性\t"
+          examples:
+            - '160'
+        screenHeight:
+          type: string
+          description: "浏览器屏幕高度screen.height属性\t"
+          examples:
+            - '1024'
+        screenWidth:
+          type: string
+          description: "浏览器屏幕宽度screen.width属性\t"
+          examples:
+            - '648'
+        browserTz:
+          type: string
+          description: "时差getTimezoneOffset()\t"
+        browserIp:
+          type: string
+          description: "浏览器Ip\t"
+          examples:
+            - 8.8.8.8
+        userAgent:
+          type: string
+          description: "浏览器请求头User-Agent属性\t"
+          examples:
+            - 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36'
+      x-examples:
+        Example 1:
+          acceptHeader: string
+          javaEnabled: string
+          language: string
+          colorDepth: string
+          screenHeight: string
+          screenWidth: string
+          browserTz: string
+          browserIp: string
+          userAgent: string
+    PayResponse:
+      examples:
+        - isSuccess: true
+          errCode: '00000003'
+          errMessage: 处理中
+          status: PENDING
+          traceId: 33fae7b7aed1233f
+          data:
+            orderId: TR1658354573473091584
+            merchantNo: '2023010558663764'
+            merchantOrderId: '20230424141154'
+            currency: USD
+            transAmt: '100.01'
+            payMethodResponse:
+              isRedirect: 'yes'
+              redirectMethod: get
+              termUrl: string
+              redirectParam: {}
+              codeUrl: 'weixin://wxpay/bizpayurl?pr=waUjCuPzz'
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                orderId:
+                  type: string
+                  description: 交易订单号
+                  examples:
+                    - TR1658354573473091584
+                merchantNo:
+                  type: string
+                  description: 商户号
+                  examples:
+                    - '2023010558663764'
+                merchantOrderId:
+                  type: string
+                  description: 商户订单号
+                currency:
+                  type: string
+                  description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+                  examples:
+                    - USD
+                transAmt:
+                  type: string
+                  description: 交易金额
+                  examples:
+                    - '100.01'
+                payMethodResponse:
+                  type: object
+                  description: 支付扩展信息
+                  properties:
+                    isRedirect:
+                      type: string
+                      description: "该笔交易是否需要重定向 yes：需要 no：不需要\t"
+                      examples:
+                        - 'yes'
+                    redirectMethod:
+                      type: string
+                      description: "重定向方式，isRedirect=yes时返回。包含GET和POST\t"
+                      examples:
+                        - get
+                    termUrl:
+                      type: string
+                      description: "继续支付跳转地址，isRedirect=y时返回\t"
+                    redirectParam:
+                      type: object
+                      description: 重定向参数，商户需带着redirectParam重定向termUrl
+                    codeUrl:
+                      type: string
+                      description: 二维码链接
+                      examples:
+                        - 'weixin://wxpay/bizpayurl?pr=waUjCuPzz'
+                  required:
+                    - isRedirect
+              required:
+                - orderId
+                - merchantNo
+                - merchantOrderId
+                - currency
+                - transAmt
+      x-examples:
+        Example 1:
+          isSuccess: true
+          errCode: '00000003'
+          errMessage: 处理中
+          status: PENDING
+          traceId: 33fae7b7aed1233f
+          data:
+            orderId: '1551424900319940608'
+            merchantNo: '2001000000002036'
+            merchantOrderId: '20220725123000'
+            currency: HKD
+            payMethodResponse:
+              isRedirect: 'NO'
+              redirectMethod: GET
+              termUrl: normalUrl
+              redirectParam: {}
+              codeUrl: 'weixin://wxpay/bizpayurl?pr=waUjCuPzz'
+            transAmt: '3.01'
+    BaseResponse:
+      type: object
+      properties:
+        isSuccess:
+          type: boolean
+          description: "是否成功，true表示成功，false表示失败\t"
+          examples:
+            - true
+        errCode:
+          type: string
+          description: "响应状态码，errCode为00000000表示响应成功，其他状态码表示响应失败。具体系统错误码可以参考系统错误码。\t"
+          examples:
+            - '00000003'
+        errMessage:
+          type: string
+          description: "错误消息\t"
+          examples:
+            - 处理中
+        status:
+          type: string
+          description: "订单状态(见补充说明)\t"
+          examples:
+            - "PENDING：处理中"
+            - "SUCCESS：成功"
+            - "FAIL：失败"
+        traceId:
+          type: string
+          description: "请求消息唯一标识。traceId为本次调用产生的流水号，接口调用异常，可以提供此流水号用于排查问题。\t"
+          examples:
+            - 33fae7b7aed1233f
+      required:
+        - isSuccess
+        - errCode
+        - errMessage
+        - status
+        - traceId
+      x-examples:
+        Example 1:
+          isSuccess: true
+          errCode: '00000003'
+          errMessage: 处理中
+          status: PENDING
+          traceId: 33fae7b7aed1233f
+    QueryRequest:
+      title: QueryRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            merchantOrderId:
+              type: string
+              description: "商户订单号\t"
+              examples:
+                - '20230105586637641001'
+            currency:
+              type: string
+              description: "订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR\t"
+              examples:
+                - USD
+            payAmt:
+              type: string
+              description: "交易金额\t"
+              examples:
+                - '100.01'
+            orderId:
+              type: string
+              description: "订单号\t"
+              examples:
+                - TR1654005852065107968
+          required:
+            - merchantOrderId
+    QueryResponse:
+      title: QueryResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                merchantId:
+                  type: string
+                  description: "商户号\t"
+                  examples:
+                    - '2023010558663764'
+                merchantOrderId:
+                  type: string
+                  description: "商户订单号\t"
+                  examples:
+                    - '20230105586637641001'
+                payMethod:
+                  type: string
+                  description: 支付方式
+                  examples:
+                    - WEIXIN
+                completeTime:
+                  type: string
+                  description: 完成时间
+                orderId:
+                  type: string
+                  description: "订单号\t"
+                  examples:
+                    - TR1654005852065107968
+                currency:
+                  type: string
+                  description: "订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR\t"
+                  examples:
+                    - USD
+                transAmt:
+                  type: string
+                  description: "交易金额\t"
+                  examples:
+                    - '100.01'
+              required:
+                - merchantId
+                - merchantOrderId
+                - payMethod
+                - completeTime
+                - orderId
+                - currency
+                - transAmt
+    VoidsRequest:
+      title: VoidsRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            merchantOrderId:
+              type: string
+              description: 商户订单号
+              examples:
+                - '20230105586637641001'
+            merchantOrderTime:
+              type: string
+              description: 商户订单时间
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              examples:
+                - USD
+            transAmt:
+              type: string
+              description: 交易金额
+              examples:
+                - '100.01'
+            notifyUrl:
+              type: string
+              description: 异步通知地址
+            oriMerchantOrderId:
+              type: string
+              description: 原商户订单号
+              examples:
+                - '20230105586637641002'
+            oriOrderId:
+              type: string
+              description: 原订单号
+              examples:
+                - TR1654008732742455296
+            reason:
+              type: string
+              description: 撤销原因
+              examples:
+                - 退货
+          required:
+            - merchantOrderId
+    VoidsResponse:
+      title: VoidsResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                merchantOrderId:
+                  type: string
+                  description: 商户订单号
+                  examples:
+                    - '20230504142243'
+                merchantId:
+                  type: string
+                  description: 商户号
+                  examples:
+                    - '2023010558663764'
+                orderId:
+                  type: string
+                  description: 订单号
+                  examples:
+                    - TR1654008732742455296
+                completeTime:
+                  type: string
+                  description: 订单完成时间
+                currency:
+                  type: string
+                  description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+                  examples:
+                    - USD
+                transAmt:
+                  type: string
+                  description: 交易金额
+                  examples:
+                    - '100.01'
+              required:
+                - merchantOrderId
+                - merchantId
+                - orderId
+                - completeTime
+                - currency
+                - transAmt
+    TransferRequest:
+      title: TransferRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            merchantOrderId:
+              type: string
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              examples:
+                - USD
+            transferAmount:
+              type: string
+              description: 交易金额
+              examples:
+                - '100.01'
+            payeeAccountNo:
+              type: string
+              description: 收款人账户
+              examples:
+                - '6226660605140231'
+            payeeAccountName:
+              type: string
+              description: 收款人账户户名
+              examples:
+                - 张三
+            unionFlag:
+              type: string
+              description: "1：行内转账，0：跨行转账\t"
+              examples:
+                - '0'
+            publicPrivateFlag:
+              type: string
+              description: "对公对私标识 00:对公 01:对私\t"
+              examples:
+                - '00'
+            useOfFunds:
+              type: string
+              description: 资金用途 100个汉字，对方能否看到此用途视收款方银行的支持。
+              examples:
+                - 供应商付款
+            notifyUrl:
+              type: string
+              description: 异步通知地址
+              examples:
+                - 'https://www.gogole.com'
+            payeeBankNumber:
+              type: string
+              description: 收款人开户行行号
+              examples:
+                - '102000001'
+            payeeBankName:
+              type: string
+              description: 收款人开户行名称
+              examples:
+                - 中国工商银行
+          required:
+            - currency
+            - transferAmount
+            - payeeAccountNo
+            - payeeAccountName
+            - unionFlag
+            - publicPrivateFlag
+            - useOfFunds
+            - payeeBankNumber
+            - payeeBankName
+    TransferResponse:
+      title: TransferResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                orderId:
+                  type: string
+                  description: 订单号
+                  examples:
+                    - TR1654008732742455296
+                merchantOrderId:
+                  type: string
+                  description: 商户订单号
+                  examples:
+                    - '20230105586637641001'
+                merchantId:
+                  type: string
+                  description: 商户号
+                  examples:
+                    - '2023010558663764'
+                currency:
+                  type: string
+                  description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+                  examples:
+                    - USD
+                transferAmount:
+                  type: string
+                  description: 交易金额
+                  examples:
+                    - '100.01'
+                payeeBankNumber:
+                  type: string
+                payeeBankName:
+                  type: string
+                payeeAccountNo:
+                  type: string
+                payeeAccountName:
+                  type: string
+                notifyUrl:
+                  type: string
+              required:
+                - orderId
+                - merchantOrderId
+                - merchantId
+                - currency
+                - transferAmount
+    TransferQueryRequest:
+      title: TransferQueryRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            merchantOrderId:
+              type: string
+            orderId:
+              type: string
+    RegistrationRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            address:
+              type: string
+            agreementFile:
+              type: string
+            business:
+              type: object
+              properties:
+                appDownload:
+                  type: string
+                businessType:
+                  type: string
+                mcc:
+                  type: string
+                miniProgram:
+                  type: string
+                officeAccount:
+                  type: string
+                storeAddress:
+                  type: string
+                storePhotos:
+                  type: string
+                website:
+                  type: string
+            businessAddress:
+              type: string
+            businessPic:
+              type: string
+            certNo:
+              type: string
+            contact:
+              type: object
+              properties:
+                email:
+                  type: integer
+                name:
+                  type: string
+                phone:
+                  type: integer
+            countryCode:
+              type: integer
+            director:
+              type: object
+              properties:
+                name:
+                  type: string
+                number:
+                  type: integer
+                type:
+                  type: string
+            merchantType:
+              type: string
+            phoneNo:
+              type: string
+            principal:
+              type: object
+              properties:
+                name:
+                  type: string
+                number:
+                  type: integer
+                type:
+                  type: string
+            registrationDate:
+              type: string
+            registrationPic:
+              type: string
+            shareholder:
+              type: array
+              items:
+                type: object
+                properties:
+                  name:
+                    type: string
+                  number:
+                    type: integer
+                  type:
+                    type: string
+            signType:
+              type: string
+            subMcc:
+              type: string
+            subMerchantId:
+              type: integer
+            subMerchantName:
+              type: string
+            subMerchantShort:
+              type: string
+            transType:
+              type: string
+            version:
+              type: string
+      x-examples:
+        Example 1:
+          address: ''
+          agreementFile: ''
+          business:
+            appDownload: 'http://xx'
+            businessType: ONLINE
+            mcc: '0742'
+            miniProgram: wx8888888888888888
+            officeAccount: wx8888888888888888
+            storeAddress: '10F World Finance Centre (South Office), 11 Canton Road, Tsim Sha Tsui, Hong Kong'
+            storePhotos: '1,2'
+            website: 'http://xx'
+          businessAddress: ''
+          businessPic: ''
+          certNo: ''
+          charset: utf-8
+          contact:
+            email: 43121212121212
+            name: 名称
+            phone: 15012341234
+          countryCode: 156
+          director:
+            name: 名称
+            number: 43121212121212
+            type: '01'
+          memberId: 131103337349973170
+          merchantId: 202200000001
+          merchantType: PERSONAL
+          phoneNo: ''
+          principal:
+            name: 名称
+            number: 43121212121212
+            type: '01'
+          registrationDate: '2022-12-19'
+          registrationPic: ''
+          shareholder:
+            - name: 名称
+              number: 43121212121212
+              type: '01'
+          signType: RSA
+          subMcc: '0742'
+          subMerchantId: 12345789
+          subMerchantName: 子商户名称
+          subMerchantShort: 子商户简称
+          transType: PAY
+          version: 2.0.0
+    RegistrationResponse:
+      title: RegistrationResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                subMerchantId:
+                  type: string
+              required:
+                - subMerchantId
+    RegistrationQueryRequest:
+      title: RegistrationQueryRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            subMerchantId:
+              type: string
+              description: "子商户编号,示例值(123456789)\t"
+          required:
+            - subMerchantId
+    RegistrationQueryResponse:
+      title: RegistrationQueryResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                reason:
+                  type: string
+                  description: "拒绝原因(审核拒绝和关闭状态时回返回)\t"
+                status:
+                  type: string
+                  enum:
+                    - INIT
+                    - PENDING
+                    - REJECTED
+                    - APPROVED
+                    - CLOSE
+                  description: "子商户状态(INIT=初始化,PENDING=审核中,REJECTED=审核拒绝,APPROVED=审核成功,CLOSE=关闭)\t"
+    ReportDownloadRequest:
+      title: ReportDownloadRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            reportDate:
+              type: string
+              description: "交易时间\t"
+            reportType:
+              type: string
+              description: "交易类型\t\n值必须为“MER_DAY_UNSETTLED_ORDER”。"
+    ReportDownloadResponse:
+      title: ReportDownloadResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                merchantId:
+                  type: string
+                  description: 商户号
+                  examples:
+                    - '2023010558663764'
+                reportDate:
+                  type: string
+                  description: 报告时间
+                url:
+                  type: string
+                  description: 交易报表地址
+              required:
+                - merchantId
+                - reportDate
+                - url
+    PreAuthCompleteRequest:
+      title: PreAuthComplete
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            merchantOrderId:
+              type: string
+              description: 商户订单号
+              examples:
+                - '20230105586637641001'
+            merchantOrderTime:
+              type: string
+              description: 商户订单时间
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              examples:
+                - USD
+            transAmt:
+              type: string
+              description: 交易金额
+              examples:
+                - '100.01'
+            notifyUrl:
+              type: string
+            oriMerchantOrderId:
+              type: string
+              description: 原商户订单号
+              examples:
+                - '20230105586637641001'
+            oriOrderId:
+              type: string
+              description: 原订单号
+              examples:
+                - TR1654008732742455296
+            reqReserved:
+              type: string
+              description: "商户扩展字段\t"
+              examples:
+                - 完成
+            reserved:
+              type: string
+              description: 保留域
+              examples:
+                - reserved
+          required:
+            - merchantOrderId
+            - merchantOrderTime
+            - currency
+            - transAmt
+            - oriMerchantOrderId
+    PreAuthCompleteResponse:
+      title: PreAuthCompleteResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                merchantId:
+                  type: string
+                  description: 商户号
+                  examples:
+                    - '2023010558663764'
+                merchantOrderId:
+                  type: string
+                  description: 商户订单号
+                  examples:
+                    - '20230105586637641001'
+                orderId:
+                  type: string
+                  description: 订单号
+                  examples:
+                    - TR1654008732742455296
+                completeTime:
+                  type: string
+                  description: 订单完成时间
+                currency:
+                  type: string
+                  description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+                  examples:
+                    - USD
+                transAmt:
+                  type: string
+                  description: 交易金额
+                  examples:
+                    - '100.01'
+              required:
+                - merchantId
+                - merchantOrderId
+                - orderId
+                - completeTime
+                - currency
+                - transAmt
+    PreAuthVoidRequest:
+      title: PreAuthVoid
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            merchantOrderId:
+              type: string
+              description: 商户订单号
+              examples:
+                - '20230105586637641001'
+            merchantOrderTime:
+              type: string
+              description: 商户订单时间
+            currency:
+              type: string
+              description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+              examples:
+                - USD
+            transAmt:
+              type: string
+              description: 交易金额
+              examples:
+                - '100.01'
+            notifyUrl:
+              type: string
+              description: 异步通知地址
+              examples:
+                - 'https://www.google.com'
+            oriMerchantOrderId:
+              type: string
+              description: 原商户订单号
+              examples:
+                - '20230105586637641001'
+            oriOrderId:
+              type: string
+              description: 原订单号
+              examples:
+                - TR1654008732742455296
+            reqReserved:
+              type: string
+              description: 商户扩展
+              examples:
+                - 扩展
+            reserved:
+              type: string
+              description: 保留域
+              examples:
+                - 保留
+          required:
+            - merchantOrderId
+            - merchantOrderTime
+            - currency
+            - transAmt
+            - oriMerchantOrderId
+    PreAuthVoidResponse:
+      title: PreAuthVoidResponse
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              properties:
+                merchantOrderId:
+                  type: string
+                  examples:
+                    - '20230105586637641001'
+                merchantId:
+                  type: string
+                  examples:
+                    - '2023010558663764'
+                orderId:
+                  type: string
+                  description: 订单号
+                  examples:
+                    - TR1654008732742455296
+                completeTime:
+                  type: string
+                  description: 订单完成时间
+                currency:
+                  type: string
+                  description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+                  examples:
+                    - USD
+                transAmt:
+                  type: string
+                  description: 交易金额
+                  examples:
+                    - '100.01'
+              required:
+                - merchantOrderId
+                - merchantId
+                - orderId
+                - completeTime
+                - currency
+                - transAmt
+    WebhooksRequest:
+      title: WebhooksRequest
+      allOf:
+        - $ref: '#/components/schemas/BaseResponse'
+        - type: object
+          properties:
+            data:
+              type: object
+              description: 返回的业务数据
+              properties:
+                completeTime:
+                  type: string
+                  description: 完成时间
+                currency:
+                  type: string
+                  description: '订单币种[ISO4217](https://www.iso.org/standard/46121.html)币种的字母码 eg. USD, CNY, EUR'
+                  examples:
+                    - USD
+                merchantId:
+                  type: string
+                  description: 商户号
+                  examples:
+                    - '2023010558663764'
+                merchantOrderId:
+                  type: string
+                  description: 商户订单号
+                  examples:
+                    - '20230424141154'
+                orderAmount:
+                  type: string
+                  description: 订单金额
+                  examples:
+                    - '100.01'
+                orderId:
+                  type: string
+                  description: 订单ID
+                  examples:
+                    - TR1648561479508692992
+                payMethod:
+                  type: string
+                  description: 支付方式
+                  examples:
+                    - WEIXIN
+                status:
+                  type: string
+                  description: 状态
+                  examples:
+                    - FAIL
+                bankType:
+                  type: string
+                  enum:
+                    - WPCN
+                    - WPHK 
+                  description: '<span style="color:red">注意只有微信支付会返回</span>'
+              required:
+                - completeTime
+                - currency
+                - merchantId
+                - merchantOrderId
+                - orderAmount
+                - orderId
+                - payMethod
+                - status
+    WebhooksResponse:
+      type: object
+      title: WebhooksResponse
+      properties:
+        errCode:
+          type: string
+          description: 响应状态码
+          examples:
+            - '00000000'
+        errMessage:
+          type: string
+          description: "错误消息\t"
+          examples:
+            - 成功
+      required:
+        - errCode
+        - errMessage
+    PaymentOrderPayRequest:
+      allOf:
+        - $ref: '#/components/schemas/PayBaseRequest'
+        - type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/PaymentOrderPayData'
+          required:
+            - data
+    PaymentOrderPayData:
+      type: object
+      properties:
+        outTradeNo:
+          type: string
+          description: 商户订单号，唯一标识商户的一笔交易，不能重复，只能包含字母、数字、下划线
+          maxLength: 63
+          example: "394916B2ADFD4D6CAD6CC624C88990D0"
+        country:
+          type: string
+          description: 国家代码，大写字母，参见【支持的国家与币种】
+          maxLength: 2
+          example: "ID"
+        chargeOption:
+          type: string
+          description: 费用承担模式，是否必传参照《付款申请模板及填写规范》
+          example: ""
+        clearingRail:
+          type: string
+          description: 枚举值为：SWIFT, SEPA, LOCAL，分别对应签约的SWIFT、SEPA、Local Banks支付方式
+          example: "LOCAL"
+        userId:
+          type: string
+          description: 商户内部的用户Id，需保证每个ID唯一性
+          maxLength: 64
+          example: "abc123456789"
+        sourceAccount:
+          type: string
+          description: 扣款账户的币种代码，大写字母
+          maxLength: 3
+          example: "PHP"
+        destinationCurrency:
+          type: string
+          description: 指定到账币种，参考【支付方式列表】
+          maxLength: 3
+          example: "PHP"
+        trade:
+          $ref: '#/components/schemas/TradeInfo'
+        payeeInfo:
+          $ref: '#/components/schemas/PayeeInfo'
+        payerInfo:
+          $ref: '#/components/schemas/PayerInfo'
+
+        expiryDays:
+          type: string
+          description: 取款码有效天数，当前仅在FawryCash中有效，支持传入1~15整数
+          example: "3"
+        remark:
+          type: string
+          description: 出款附言或备注，允许英文，数字，中划线，空格，点
+          example: "this is remark"
+        reference:
+          type: string
+          description: 透传数据，在付款异步回调通知中原样返回
+          maxLength: 255
+          example: "this is reference"
+        notifyUrl:
+          type: string
+          description: 商户接收付款结果的后台回调地址，以http/https开头
+          maxLength: 255
+          example: "http://example.com/callback/"
+        notifyEmail:
+          type: string
+          description: 收款方通知邮箱，目前只有个别支付方式会发送取款码邮件
+          maxLength: 64
+          example: "example@gmail.com"
+        notifyPhone:
+          type: string
+          description: 收款方通知电话
+          maxLength: 64
+          example: ""
+        purpose:
+          type: string
+          description: 出款目的，枚举值：ISUBIL, EPTOUR, EPTKAG, ISPAYR, ISPAYRA, ISGDDS, ISSCVE, ISSUPP, ISLOGS, INCEN, GAME, SAMENM, PAYCMSN, SAMENMC, AGOPEXP, ADEXP, RFND, SMCNTST, LGTEP, GOODPAY, SINVEST, FINVEST, TAXPAY, LOANPAY, OTHER
+          maxLength: 32
+          example: "GAME"
+      required:
+        - outTradeNo
+        - trade
+        - payeeInfo
+        - country
+        - sourceAccount
+        - destinationCurrency
+    TradeInfo:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: 交易金额，按照各国币种支持的小数点位上送
+          maxLength: 12
+          example: "100"
+        currency:
+          type: string
+          description: 交易币种，大写字母
+          maxLength: 3
+          example: "IDR"
+      required:
+        - amount
+        - currency
+      description: 交易信息
+    PayeeInfo:
+      type: object
+      properties:
+        paymentMethodType:
+          type: string
+          description: 支付方式，参考【支付方式列表】
+          maxLength: 64
+          example: "WALLET"
+        targetOrg:
+          type: string
+          description: 目标机构
+          maxLength: 64
+          example: "DANA"
+        payeeType:
+          type: string
+          description: 收款方类型（PERSONAL/CORPORATION），默认PERSONAL
+          example: "PERSONAL"
+        accountInfo:
+          $ref: '#/components/schemas/AccountInfo'
+        bankInfo:
+          $ref: '#/components/schemas/BankInfo'
+        name:
+          $ref: '#/components/schemas/NameInfo'
+        document:
+          $ref: '#/components/schemas/DocumentInfo'
+        address:
+          $ref: '#/components/schemas/AddressInfo'
+        payeePhone:
+          type: string
+          description: 收款方移动电话号码
+          maxLength: 64
+          example: "08123456789"
+        birthDate:
+          type: string
+          description: 收款方出生日期，yyyy-MM-dd格式
+          maxLength: 10
+          example: "1996-09-01"
+        email:
+          type: string
+          description: 收款方邮箱
+          maxLength: 64
+          example: "example@gmail.com"
+      required:
+        - paymentMethodType
+        - accountInfo
+      description: 收款方信息
+    AccountInfo:
+      type: object
+      properties:
+        accountNo:
+          type: string
+          description: 收款方账号，根据付款方式不同填入相应账号
+          maxLength: 128
+          example: "0812323233332"
+        accountType:
+          type: string
+          description: 收款账户类型，在不同国家-支付方式下规范不同
+          example: ""
+        checkDigit:
+          type: string
+          description: 收款方账户验证数字
+          example: ""
+      required:
+        - accountNo
+      description: 收款账户信息
+    BankInfo:
+      type: object
+      properties:
+        bankCode:
+          type: string
+          description: 用于识别特定金融机构下的收款方银行代码
+          maxLength: 64
+          example: ""
+        bankName:
+          type: string
+          description: 收款方银行名称
+          maxLength: 255
+          example: ""
+        bankBranch:
+          type: string
+          description: 收款人银行网点号/分行号
+          maxLength: 64
+          example: ""
+        bankCity:
+          type: string
+          description: 收款方银行所在城市
+          maxLength: 255
+          example: ""
+        corAccountNo:
+          type: string
+          description: 收款方银行的代理账号
+          maxLength: 128
+          example: ""
+      description: 收款方银行信息
+    NameInfo:
+      type: object
+      properties:
+        firstName:
+          type: string
+          description: 收款方名
+          maxLength: 64
+          example: "James"
+        middleName:
+          type: string
+          description: 收款方中间名，多段中间名时，使用空格进行分隔
+          maxLength: 64
+          example: "Shri Williams"
+        lastName:
+          type: string
+          description: 收款方姓
+          maxLength: 64
+          example: "Kanta"
+        fullName:
+          type: string
+          description: 收款方全名
+          maxLength: 512
+          example: "James Shri Williams Kanta"
+      description: 收款方姓名
+    DocumentInfo:
+      type: object
+      properties:
+        documentType:
+          type: string
+          description: 收款方个人身份证明类型
+          maxLength: 16
+          example: ""
+        documentId:
+          type: string
+          description: 收款方个人识别号码
+          maxLength: 64
+          example: ""
+        documentIssueDate:
+          type: string
+          description: 收款方个人识别号码生效日期，yyyy-MM-dd格式
+          maxLength: 10
+          example: ""
+        documentExpireDate:
+          type: string
+          description: 收款方个人识别号码失效日期，yyyy-MM-dd格式
+          maxLength: 10
+          example: ""
+      description: 收款方个人身份信息
+    AddressInfo:
+      type: object
+      properties:
+        address:
+          type: string
+          description: 收款方地址
+          maxLength: 512
+          example: ""
+        city:
+          type: string
+          description: 收款方城市
+          maxLength: 255
+          example: ""
+        state:
+          type: string
+          description: 州
+          maxLength: 255
+          example: ""
+        zipCode:
+          type: string
+          description: 收款方邮编
+          maxLength: 32
+          example: ""
+      description: 收款方地址信息
+    PayerInfo:
+      type: object
+      properties:
+        subMerchantNo:
+          type: string
+          description: 子商户号，子商户在系统中的唯一标识
+          maxLength: 64
+          example: ""
+        businessLegalName:
+          type: string
+          description: 付款公司主体注册名
+          maxLength: 70
+          example: ""
+        registrationCountry:
+          type: string
+          description: 付款公司主体注册国家，2位大写国家编码
+          example: ""
+        merchantCategoryCode:
+          type: string
+          description: 付款公司行业分类，枚举值：DIGITAL_GOODS_MEDIA, DIGITAL_GOODS_APPLICATION, TRAVEL_AGENCIES_AND_TRAVEL_RELATED_SERVICES, COURIER_SERVICES_AIR_AND_GROUND_AND_FREIGHT_FORWARDERS, ADVERTISING_SERVICES, TELECOMMUNICATION_SERVICE, COMPUTER_NETWORKS_AND_INFORMATION_SERVICES, MISCELLANEOUS_GENERAL_MERCHANDISE
+          example: ""
+        payerId:
+          type: string
+          description: 付款公司所属机构/平台商户号
+          maxLength: 70
+          example: ""
+        name:
+          $ref: '#/components/schemas/NameInfo'
+      description: 付款方信息
+    PaymentOrderPayResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 返回码，00000000代表成功。只代表接口请求成功，不代表订单状态。
+          example: "00000000"
+        msg:
+          type: string
+          description: 返回描述，'Success'
+          example: "Success"
+        data:
+          $ref: '#/components/schemas/PaymentOrderPayResponseData'
+      required:
+        - data
+        - code
+        - msg
+    PaymentOrderPayResponseData:
+      type: object
+      properties:
+        outTradeNo:
+          type: string
+          description: 商户订单号
+          example: "ORDER123456"
+        tradeNo:
+          type: string
+          description: payallglobal交易流水号
+          example: "20220429052556PO71330000270184"
+        status:
+          type: string
+          description: 交易状态
+          example: "success"
+          enum:
+            - success
+            - fail
+            - pending 
+      required:
+        - outTradeNo
+        - tradeNo
+        - status
+      description: 返回数据体
+
+    PaymentOrderQryRequest:
+      allOf:
+        - $ref: '#/components/schemas/PayQryBaseRequest'
+        # - type: object
+          # properties:
+          #   data:
+          #     $ref: '#/components/schemas/PaymentOrderQryData'
+    PaymentOrderQryData:
+      type: object
+      properties:
+        outTradeNo:
+          type: string
+          description: 原商户订单号
+          maxLength: 63
+          example: "outTradeNo16699809174221"
+      required:
+        - outTradeNo
+      description: 请求数据体
+
+    PaymentOrderQryResponseDataMy:
+      type: object
+      description: 查询返回的业务数据体
+      properties:
+        outTradeNo:
+          type: string
+          description: 商户订单号
+          example: "394916B2ADFD4D6CAD6CC624C88990D0"
+        merchantId:
+          type: string
+          description: 商户ID
+          example: "2022000000008454"
+        tradeNo:
+          type: string
+          description: 支付平台交易号
+          example: "111781085063240962"
+        amount:
+          type: string
+          description: 付款金额
+          example: "10.30"
+        currency:
+          type: string
+          description: 付款币种
+          example: "PHP"
+        status:
+          type: string
+          description: 订单状态（success/fail/pending）
+          example: "success"
+        reference:
+          type: string
+          description: 参考信息
+          example: "test"
+        redeemCode:
+          type: string
+          description: 兑换码（若有）
+          example: ""
+        responseCode:
+          type: string
+          description: 业务响应码
+          example: "00000000"
+        responseMsg:
+          type: string
+          description: 业务响应信息
+          example: "Success"
+        payFinishTime:
+          type: string
+          nullable: true
+          description: 支付完成时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss.SSSXXX
+          example: "2024-04-17T06:35:09 +0000"
+        transId:
+          type: string
+          description: 收款银行/机构的交易单号
+          example: "20240418SAARNBARNB1B44410558522170"
+      required:
+        - outTradeNo
+        - tradeNo
+        - status
+        - reference
+        - responseCode
+        - responseMsg
+        - merchantId
+        - amount
+        - currency
+    PaymentOrderQryResponse:
+      type: object
+      properties:
+        code:
+          type: string
+          description: 返回码，00000000代表成功。只代表接口请求成功，不代表订单状态。
+          example: "00000000"
+        msg:
+          type: string
+          description: 响应 'Success'
+          example: "Success"
+        # traceId:
+        #   type: string
+        #   description: 跟踪ID。
+        #   example: "d477d033c4ab5e48"
+        data:
+          $ref: '#/components/schemas/PaymentOrderQryResponseDataMy'
+      required:
+        - traceId
+        - code
+        - data
+        - msg
+    PaymentOrderQryResponseData:
+      type: object
+      properties:
+        outTradeNo:
+          type: string
+          description: 商户订单号
+          maxLength: 64
+          example: "outTradeNo1669980917422"
+        tradeNo:
+          type: string
+          description: payallglobal交易流水号
+          example: "20221202113517PO8822546300427849"
+        status:
+          type: string
+          description: 交易状态，SUCCESS成功, FAILED失败，PENDING进行中，BOUNCEBACK退票
+          maxLength: 32
+          example: "SUCCESS"
+        subStatus:
+          type: string
+          description: 交易子状态，当订单交易状态为PENDING时，payallglobal将提供子状态，展示交易处理进度，具体枚举值请参考：https://docs-v2.payallglobal.com/doc-center/appendix/disbursement/transaction-status.html
+          example: ""
+        notifyEmail:
+          type: string
+          description: 通知邮箱
+          example: "example@gmail.com"
+        notifyPhone:
+          type: string
+          description: 通知电话
+          example: "79189772406"
+        responseCode:
+          type: string
+          description: 订单失败错误码，详见https://docs.payallglobal.com/developers/appendix/commErrCode
+          example: ""
+        responseMsg:
+          type: string
+          description: 订单失败错误码描述
+          example: ""
+        reference:
+          type: string
+          description: 附加数据，上送的值
+          example: "this is reference"
+        redeemCode:
+          type: string
+          description: 1.FAWRY取款码，2.运营商充值PIN码
+          example: ""
+        expiryTime:
+          type: string
+          description: 订单过期时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss Z
+          example: ""
+        bounceBackTime:
+          type: string
+          description: 退票时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss Z
+          example: ""
+        transactionUtcTime:
+          type: string
+          description: 交易创建时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss Z
+          maxLength: 32
+          example: "2022-12-02T11:35:17 +0000"
+        fundsFreezeTime:
+          type: string
+          description: 资金动账时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss Z
+          example: "2024-04-17T06:35:09 +0000"
+        fundsReturnTime:
+          type: string
+          description: 资金返还时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss Z
+          example: "2024-04-18T07:13:01 +0000"
+        payFinishTime:
+          type: string
+          description: 交易完成时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss Z
+          example: "2022-12-02T11:35:23 +0000"
+        trade:
+          $ref: '#/components/schemas/TradeInfo'
+        source:
+          $ref: '#/components/schemas/SourceInfo'
+        destination:
+          $ref: '#/components/schemas/DestinationInfo'
+        additionalIdentifier:
+          $ref: '#/components/schemas/AdditionalIdentifier'
+      required:
+        - transactionUtcTime
+        - destination
+        - source
+        - trade
+      description: 返回数据体
+    SourceInfo:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: 付款方-扣款金额
+          example: "3223.59"
+        currency:
+          type: string
+          description: 付款方-扣款币种
+          example: "PHP"
+        exchangeRate:
+          type: string
+          description: 交易币种转换为扣款币种的汇率
+          example: "1.0000000000"
+        fee:
+          type: string
+          description: 付款方-手续费
+          example: "0.00"
+        feeCurrency:
+          type: string
+          description: 付款方-手续费币种
+          example: "PHP"
+        tax:
+          type: string
+          description: 付款方-税费
+          example: "0.00"
+        taxCurrency:
+          type: string
+          description: 付款方-税费币种
+          example: "PHP"
+      required:
+        - amount
+        - currency
+      description: 付款信息（商户）
+    DestinationInfo:
+      type: object
+      properties:
+        amount:
+          type: string
+          description: 收款方到账金额
+          example: "3223.00"
+        currency:
+          type: string
+          description: 收款方到账金额币种
+          example: "PHP"
+        exchangeRate:
+          type: string
+          description: 交易币种转换为到账币种的汇率
+          example: "1.0000000000"
+        fee:
+          type: string
+          description: 收款方-手续费
+          example: "0.59"
+        feeCurrency:
+          type: string
+          description: 收款方-手续费币种
+          example: "PHP"
+        tax:
+          type: string
+          description: 收款方-税费
+          example: "0.00"
+        taxCurrency:
+          type: string
+          description: 收款方-税费币种
+          example: "PHP"
+      required:
+        - amount
+        - currency
+      description: 收款信息（用户）
+    AdditionalIdentifier:
+      type: object
+      properties:
+        referenceId:
+          type: string
+          description: 收款银行/机构的交易单号（依据历史经验，目前仅沙特BankTransfer返回的该单号可以作为凭证跟收款行确认是否到账，交易单号格式如：20240418SAARNBARNB1B44410558522170）
+          example: "2024041710121481030100166528590615003"
+      description: 交易附加信息，出款回调升级到3.0版本以上，才会返回该字段。如有需求，可以联系payallglobal技术支持进行调整
+
+    DisbursementResultNotifyRequest:
+      allOf:
+        - $ref: '#/components/schemas/BaseRequest'
+        - type: object
+          properties:
+            code:
+              type: string
+              description: 回调返回码，00000000代表成功。只代表接口请求成功，不代表订单状态。
+              maxLength: 32
+              example: "00000000"
+            msg:
+              type: string
+              description: 回调通知码描述，'Success'
+              maxLength: 256
+              example: "Success"
+            notifyTime:
+              type: string
+              description: 通知时间
+              maxLength: 32
+              example: "2023-03-08T16:22:05 +0000"
+            notifyType:
+              type: string
+              description: 通知类型 PAYOUT
+              maxLength: 16
+              example: "PAYOUT"
+            data:
+              $ref: '#/components/schemas/DisbursementResultNotifyData'
+          required:
+            - code
+            - msg
+            - notifyTime
+            - notifyType
+            - data
+    DisbursementResultNotifyData:
+      type: object
+      properties:
+        outTradeNo:
+          type: string
+          description: 商户订单号
+          minLength: 1
+          maxLength: 64
+          example: "outTradeNo167823423411"
+        tradeNo:
+          type: string
+          description: payallglobal交易流水号
+          maxLength: 64
+          example: "20230308080847PO7777298223436669001"
+        transactionUtcTime:
+          type: string
+          description: 交易创建时间
+          maxLength: 32
+          example: "2023-03-08T10:22:05 +0000"
+        fundsFreezeTime:
+          type: string
+          description: 资金动账时间
+          example: "2024-04-17T06:35:09 +0000"
+        fundsReturnTime:
+          type: string
+          description: 资金返还时间
+          example: "2024-04-18T07:13:01 +0000"
+        payFinishTime:
+          type: string
+          description: 交易完成时间
+          maxLength: 32
+          example: "2023-03-08T10:23:05 +0000"
+        bounceBackTime:
+          type: string
+          description: 退票时间
+          maxLength: 32
+          example: ""
+        redeemCode:
+          type: string
+          description: 1.FAWRY取款码，2.运营商充值PIN码
+          maxLength: 32
+          example: "123456"
+        expiryTime:
+          type: string
+          description: 订单过期时间
+          maxLength: 32
+          example: "2023-03-12 02:37:37"
+        status:
+          type: string
+          description: 交易状态，success成功, fail失败，pending进行中，BOUNCEBACK退票
+          maxLength: 32
+          example: "success"
+        subStatus:
+          type: string
+          description: 交易子状态，当订单交易状态为pending时，提供子状态，展示交易处理进度，具体枚举值请参考：https://docs.payallglobal.com/developers/start/public-body/paramResp
+          example: ""
+        notifyPhone:
+          type: string
+          description: 收款方通知邮件手机号
+          maxLength: 32
+          example: "18168567713"
+        notifyEmail:
+          type: string
+          description: 收款方通知邮件地址
+          maxLength: 64
+          example: "example@gmail.com"
+        responseCode:
+          type: string
+          description: 订单失败错误码，详见https://docs.payallglobal.com/developers/appendix/commErrCode
+          maxLength: 32
+          example: ""
+        responseMsg:
+          type: string
+          description: 订单失败错误码描述
+          maxLength: 256
+          example: ""
+        reference:
+          type: string
+          description: 附加数据，商户上送的值
+          maxLength: 512
+          example: "Excepteur in non Ut elit"
+        trade:
+          $ref: '#/components/schemas/TradeInfo'
+        source:
+          $ref: '#/components/schemas/SourceInfo'
+        destination:
+          $ref: '#/components/schemas/DestinationInfo'
+        additionalIdentifier:
+          $ref: '#/components/schemas/AdditionalIdentifier'
+      required:
+        - destination
+        - source
+        - trade
+        - transactionUtcTime
+        - outTradeNo
+        - tradeNo
+        - status
+      description: 数据体
+    DisbursementResultNotifyResponse:
+      type: object
+      properties:
+        msg:
+          type: string
+          description: 响应 'Success'（仅代表成功收到通知，不代表订单状态）
+          example: "Success"
+        code:
+          type: string
+          description: 仅可响应 '00000000'（仅代表成功收到通知，不代表订单状态）
+          example: "00000000"
+      required:
+        - msg
+        - code
+    # ==============================
+    # 请求体组件
+    # ==============================
+    CurrentBalanceQueryRequest:
+      allOf:
+        - $ref: '#/components/schemas/BalanceBaseRequest'
+        - type: object
+          properties:
+            requestTime:
+              type: string
+              description: 请求时间，符合rfc3339规范，格式：yyyy-MM-dd'T'HH:mm:ss.SSSXXX 时间需要在当前时间两分钟内
+              maxLength: 32
+              example: "2025-04-05T12:00:00.000+08:00"
+            # appId:
+            #   type: string
+            #   description: 商户应用Id，payallglobal分配给商户应用的唯一标识
+            #   maxLength: 64
+            #   example: "127d5de5b5124d11b9132c6ec9cc61d3"
+            data:
+              $ref: '#/components/schemas/CurrentBalanceQueryRequestData'
+          required:
+            - requestTime
+            - appId
+            - data
+
+    CurrentBalanceQueryRequestData:
+      type: object
+      title: 请求数据体
+      properties:
+        # plainSign:
+        #   type: boolean
+        #   title: 是否返回为0余额账户
+        #   description: '是否返回余额为0的账户 true返回 false不返回 默认值: false'
+        #   default: false
+        #   example: true
+        accountType:
+          type: array
+          description: 账户类型,ACQUIRING 收单账户 FREEZE 冻结账户 SETTLE 待结算账户 REVERSE 保证金账户 当未指定账户类型时，返回所有账户
+          items:
+            type: string
+            maxLength: 32
+            examples:
+              - AVAILABLE
+          example: 
+            - ACQUIRING
+            - SETTLE
+        accountCurrency:
+          type: string
+          description: 币种代码,符合ISO 4217规范. 当未指定币种时，返回所有账户
+          maxLength: 3
+          # items:
+          #   type: string
+            
+          #   examples:
+          #     - USD
+          example: USD
+
+    # ==============================
+    # 返回体组件
+    # ==============================
+    CurrentBalanceQueryResponse:
+      type: object
+      required:
+        - data
+        - code
+        - msg
+      properties:
+        code:
+          type: string
+          description: 返回码，’00000000’代表成功
+          example: '00000000'
+        msg:
+          type: string
+          description: 返回描述，’Success’
+          example: "Success"
+        data:
+          $ref: '#/components/schemas/CurrentBalanceQueryResponseData'
+
+    CurrentBalanceQueryResponseData:
+      type: object
+      title: 返回数据体
+      required:
+        - accountRealTimeTypes
+        - inquiryTime
+      properties:
+        accountRealTimeTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccountBalanceItem'
+          example:
+            - balance: 0.59
+              accountType: ACQUIRING
+              currency: AED
+            - balance: 776.34
+              accountType: ACQUIRING
+              currency: USD
+
+        inquiryTime:
+          type: string
+          description: 查询时间,符合rfc3339规范，格式：yyyy-MM-dd’T’HH:mm:ss.SSSXXX
+          maxLength: 64
+          example: "2025-04-05T12:00:00.000+08:00"
+        # errorCode:
+        #   type: string
+        #   description: 查询失败错误码
+        #   maxLength: 32
+        #   title: 错误码
+        # errorMsg:
+        #   type: string
+        #   description: 查询失败错误码描述
+        #   maxLength: 256
+        #   title: 错误信息
+
+    AccountBalanceItem:
+      type: object
+      required:
+        - balance
+        - accountType
+        - currency
+      properties:
+        balance:
+          type: number
+          title: 金额
+          description: 单位元
+          format: double
+          examples:
+            - 9998.11
+        accountType:
+          type: string
+          title: 账户类型
+          maxLength: 32
+          examples:
+            - AVAILABLE
+        currency:
+          type: string
+          title: 3位币种代码
+          description: 符合ISO 4217规范.
+          maxLength: 3
+          examples:
+            - USD
+
+    ShippingInfo:
+      type: object
+      description: 邮寄信息。<span style="color:red">电商场景下需要上送。如果传入该对象，则内层必填字段必须传入</span>
+      required:
+        - firstName
+        - lastName
+        - phoneNo
+        - email
+        - address1
+        - city
+        - country
+        - zipCode
+      properties:
+        firstName:
+          type: string
+          description: 收货人名
+          maxLength: 64
+          example: "张"
+        middleName:
+          type: string
+          description: 收货人中间名
+          maxLength: 64
+          example: "大"
+        lastName:
+          type: string
+          description: 收货人姓
+          maxLength: 64
+          example: "三"
+        phoneNo:
+          type: string
+          description: 收货人手机号
+          maxLength: 32
+          example: "13800138000"
+        email:
+          type: string
+          description: 收货邮箱地址
+          maxLength: 255
+          example: "zhangsan@example.com"
+        address1:
+          type: string
+          description: 收货地址1（主要街道地址）
+          maxLength: 1024
+          example: "成都市高新区天府大道中段1234号"
+        address2:
+          type: string
+          description: 收货地址2（补充信息，如楼号、单元号）
+          maxLength: 1024
+          example: "XX大厦A座1808室"
+        city:
+          type: string
+          description: 收货地址所在城市
+          maxLength: 64
+          example: "成都"
+        region:
+          type: string
+          description: 收货地址所在区域（如区/县）
+          maxLength: 64
+          example: "高新区"
+        state:
+          type: string
+          description: 收货地址所在州。**送货到加拿大、美国、英国、澳大利亚时必填**
+          maxLength: 32
+          example: "California"
+        country:
+          type: string
+          description: 收货地址所在国家（ISO 3166-1 alpha-2 两位代码）
+          maxLength: 2
+          example: "CN"
+        zipCode:
+          type: string
+          description: 收货地址邮编
+          maxLength: 32
+          example: "610000"
+
+    # =========================================================
+    # 账单地址信息（Billing Info）
+    # =========================================================
+    BillingInfo:
+      type: object
+      description: 信用卡账单信息。<span style="color:red">电商场景下需要上送。如果传入该对象，则内层必填字段必须传入</span>
+      required:
+        - email
+        - address1
+        - city
+        - country
+      properties:
+        firstName:
+          type: string
+          description: 账单人名
+          maxLength: 64
+          example: "张"
+        middleName:
+          type: string
+          description: 账单人中间名
+          maxLength: 64
+          example: "大"
+        lastName:
+          type: string
+          description: 账单人姓
+          maxLength: 64
+          example: "三"
+        phoneNo:
+          type: string
+          description: 账单人手机号
+          maxLength: 32
+          example: "13800138000"
+        phoneNoRegion:
+          type: string
+          description: 账单人手机号区号
+        email:
+          type: string
+          description: 账单邮箱地址
+          maxLength: 255
+          example: "zhangsan@example.com"
+        address1:
+          type: string
+          description: 账单地址1（主要街道地址）
+          maxLength: 1024
+          example: "成都市高新区天府大道中段1234号"
+        address2:
+          type: string
+          description: 账单地址2（补充信息）
+          maxLength: 1024
+          example: "XX大厦A座1808室"
+        city:
+          type: string
+          description: 账单地址所在城市
+          maxLength: 64
+          example: "成都"
+        region:
+          type: string
+          description: 账单地址所在区域
+          maxLength: 64
+          example: "高新区"
+        state:
+          type: string
+          description: 账单地址所在州。**送货到加拿大、美国、英国、澳大利亚时需要上送**
+          maxLength: 32
+          example: "California"
+        country:
+          type: string
+          description: 账单地址所在国家（ISO 3166-1 alpha-2 两位代码）
+          maxLength: 2
+          example: "CN"
+        zipCode:
+          type: string
+          description: 账单地址邮编
+          maxLength: 16
+          example: "610000"
+security:
+  - signature: []
+x-internal: false
+x-tagGroups:
+  - name: 开始
+    tags:
+      - PAYS
+      - 版本管理
+      - 授权
+      - 加签
+  - name: 收单
+    tags:
+      - 端到端支付
+      - 收银台
+      - 其他交易类型
+      - 附录
+  - name: 收款
+    tags:
+      - 店铺管理
+      - 还原申报订单上传
+      - 全球账户
+      - 入账凭证
+      - 全球账户附录
+  - name: 发卡
+    tags:
+      - 卡管理
+      - 充值卡管理
+      - 用卡人
+      - 交易明细
+      - 测试
+      - 发卡附录
+  - name: 钱包
+    tags:
+      - 钱包信息查询
+      - 收款人
+      - 付款
+      - 换汇
+      - 钱包附录
+  - name: Matrix
+    tags:
+      - 账户
+      - 转账
+      - 发卡
+      - 连接会员
+      - Matrix附录
+  - name: 协议
+    tags:
+      - 续签
+  - name: 其它
+    tags:
+      - 文件
+  - name: 通知订阅
+    tags:
+      - Webhook 管理
+      - SFTP 管理
+      - 通知
+  - name: 附录
+    tags:
+      - 总附录
+  - name: 更新日志
+    tags:
+      - 更新日志
+  - name: 支持
+    tags:
+      - 支持

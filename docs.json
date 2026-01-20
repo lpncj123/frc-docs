@@ -1,0 +1,164 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "PayAllGlobal",
+  "colors": {
+    "primary": "#612FFF",
+    "light": "#8963FF",
+    "dark": "#4923BF"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+        {
+        "tab": "Developers",
+        "groups": [
+          {
+            "group": "开发者指南",
+            "pages": [
+              "developers/start/api",
+              "developers/start/apiRule",
+              {
+                "group": "公共参数",
+                "pages": [
+                  "developers/start/public-body/paramReq",
+                  "developers/start/public-body/paramResp"
+                ]
+              },
+               "developers/start/signRule",
+                "developers/start/payMethod"
+            ]
+          },
+          {
+            "group": "异步通知",
+            "pages": [
+              "developers/webHook/callback",
+              "developers/webHook/signature"
+            ]
+          },
+             {
+            "group": "附录",
+            "pages": [
+              "developers/appendix/commErrCode",
+              "developers/appendix/frontNotify",
+              "developers/appendix/UploadSignRule"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API Documentation",
+            "pages": [
+              "api-reference/introduction"
+            ]
+          },
+          {
+            "group": "收单",
+            "pages": [
+              {
+                "group": "支付",
+                "pages": [
+                  "api-reference/payment/pay",
+                  "api-reference/payment/pay-checkout",
+                  "api-reference/payment/auth",
+                  "api-reference/payment/order-query",
+                  "api-reference/payment/voids",
+                  "api-reference/payment/transfer",
+                  "api-reference/payment/refund",
+                  "api-reference/payment/transfer-query"
+                ]
+              },
+              {
+                "group": "其它交易类型",
+                "pages": [
+                  "api-reference/other-trans/openid",
+                  "api-reference/other-trans/auth-void",
+                  "api-reference/other-trans/auth-complete"
+                ]
+              },
+              {
+                "group": "商户管理",
+                "pages": [
+                  "api-reference/商户管理/文件上传",
+                  "api-reference/商户管理/商户注册",
+                  "api-reference/商户管理/查询商户注册状态"
+                ]
+              },
+              {
+                "group": "文件下载",
+                "pages": [
+                  "api-reference/文件下载/文件下载"
+                ]
+              },
+              {
+                "group": "付款",
+                "pages": [
+                  "api-reference/付款/申请付款",
+                  "api-reference/付款/付款查询",
+                  "api-reference/付款/付款结果通知"
+                ]
+              }
+            ]
+          },
+          {
+            "group": "多币种资金管理",
+            "pages": [
+               "api-reference/多币种资金管理/实时余额查询"
+            ]
+          },
+          {
+            "group": "WEBHOOKS",
+            "pages": [
+              {
+                "group": "消费通知",
+                "pages": [
+                  "api-reference/通知/消费通知"
+ 
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Dashboard",
+          "href": "https://global.payallglobal.com",
+          "icon": "slack"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "mailto:support@payallglobal.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://global.payallglobal.com"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/payallglobal",
+      "github": "https://github.com/payallglobal",
+      "linkedin": "https://linkedin.com/company/payallglobal"
+    }
+  },
+  "openapi": [
+    "openapi_spec.json"
+  ]
+}

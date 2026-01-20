@@ -1,0 +1,267 @@
+---
+title: 支付渠道列表
+sidebar_position: 1
+---
+
+import React, { useState } from "react";
+export const FundingChannelTable = () => {
+  const fundingChannels = [{"productCode":"WALLET","targetOrg":"WEIXIN","country":"HK","currency":"HKD","minAmount":"3","maxAmount":"11000"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"CN","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"HK","currency":"CNY","minAmount":"3","maxAmount":"10000"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"HK","currency":"CNY","minAmount":"3","maxAmount":"10000"},{"productCode":"WALLET","targetOrg":"ALIPAY_CN","country":"HK","currency":"CNY","minAmount":"3","maxAmount":"10000"},{"productCode":"WALLET","targetOrg":"KAKAOPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"NAVERPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"CN","currency":"GHS","minAmount":"1.00","maxAmount":"10000.00"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"CN","currency":"CNY","minAmount":"3","maxAmount":"10000"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"HK","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"ALIPAY_CN","country":"CN","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"ALIPAY_CN","country":"CN","currency":"HKD","minAmount":"3","maxAmount":"11000"},{"productCode":"WALLET","targetOrg":"ALIPAY_HK","country":"HK","currency":"HKD","minAmount":"3","maxAmount":"11000"},{"productCode":"WALLET","targetOrg":"ALIPAY_HK","country":"HK","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"GCASH","country":"PH","currency":"PHP","minAmount":"10","maxAmount":"80000"},{"productCode":"WALLET","targetOrg":"GCASH","country":"PH","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"KAKAOPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"KAKAOPAY","country":"KR","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"NAVERPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"NAVERPAY","country":"KR","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"TOSSPAY","country":"KR","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"TOSSPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"TOSSPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"PAYCO","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"BPI","country":"PH","currency":"PHP","minAmount":"10","maxAmount":"80000"},{"productCode":"WALLET","targetOrg":"BPI","country":"PH","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"BILLEASE","country":"PH","currency":"PHP","minAmount":"10","maxAmount":"80000"},{"productCode":"WALLET","targetOrg":"BILLEASE","country":"PH","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"TRUEMONEY","country":"TH","currency":"THB","minAmount":"5","maxAmount":"50000"},{"productCode":"WALLET","targetOrg":"TRUEMONEY","country":"TH","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"RABBIT_LINE_PAY","country":"TH","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"RABBIT_LINE_PAY","country":"TH","currency":"THB","minAmount":"5","maxAmount":"50000"},{"productCode":"WALLET","targetOrg":"PAYCO","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"PAYCO","country":"KR","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"TNG","country":"MY","currency":"MYR","minAmount":"1","maxAmount":"6500"},{"productCode":"WALLET","targetOrg":"TNG","country":"MY","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"BOOST","country":"MY","currency":"USD","minAmount":"0.5","maxAmount":"1500"},{"productCode":"WALLET","targetOrg":"BOOST","country":"MY","currency":"MYR","minAmount":"1","maxAmount":"6500"},{"productCode":"WALLET","targetOrg":"DANA","country":"ID","currency":"IDR","minAmount":"2200","maxAmount":"22000000"},{"productCode":"WALLET","targetOrg":"WEIXIN","country":"HK","currency":"HKD","minAmount":"3","maxAmount":"11000"},{"productCode":"WALLET","targetOrg":"KAKAOPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"NAVERPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"PAYCO","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"TOSSPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"KAKAOPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"NAVERPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"PAYCO","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"TOSSPAY","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"BANK_TRANSFER","targetOrg":"BANK_TRANSFER","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"},{"productCode":"WALLET","targetOrg":"QRPH","country":"PH","currency":"PHP","minAmount":"10","maxAmount":"80000"},{"productCode":"KOREAN_CARDS","targetOrg":"KOREAN_CARDS","country":"KR","currency":"KRW","minAmount":"200","maxAmount":"2000000"}]
+  const filterArrays = ["country", "currency", "targetOrg","productCode"];
+  const [filters, setFilters] = useState({
+    country: "",
+    currency: "",
+    targetOrg: "",
+    productCode: ""
+  });
+  
+  const [hoveredRow, setHoveredRow] = useState(null);
+  const [activeRow, setActiveRow] = useState(null)
+  const filteredData = fundingChannels.filter(item => {
+    return (
+      (filters.country === "" || item.country === filters.country) &&
+      (filters.currency === "" || item.currency === filters.currency) &&
+      (filters.targetOrg === "" || item.targetOrg === filters.targetOrg)&&
+      (filters.productCode === "" || item.productCode === filters.productCode)
+    );
+  });
+  const ITEMS_PER_PAGE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.ceil(filteredData.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const currentData = filteredData.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const goToPage = (page) => {
+    if (page >= 1 && page <= totalPages) {
+      setCurrentPage(page);
+    }
+  };
+  const getUniqueOptions = (key) => {
+    const values = [...new Set(fundingChannels.map(item => item[key]))].sort();
+    return ["全部", ...values];
+  };
+  return (
+    <div style={{ margin: "32px 0",zIndex:9999 }}>
+      <div style={{ marginBottom: "24px", display: "flex", gap: "16px", flexWrap: "wrap", alignItems: "end" }}>
+        {filterArrays.map(key => (
+          <div key={key}>
+             <label style={{ display: "block", marginBottom: "6px", fontSize: "14px", fontWeight: "600" }}>
+              {key === "country" ? "国家" : key === "currency" ? "币种" : key === "targetOrg" ? "目标机构" : "支付方式类型"}
+            </label>
+            <select 
+              value={filters[key]}
+              onChange={(e) => {
+                setFilters({
+                  ...filters,
+                  [key]: e.target.value
+                });
+                setCurrentPage(1);
+              }}
+              style={{ padding: "8px 12px", borderRadius: "6px", border: "1px solid #ccc", fontSize: "14px", minWidth: "120px" }}
+            >
+              {getUniqueOptions(key).map(option => (
+              <option key={option} value={option === "全部" ? "" : option}>
+                {option}
+              </option>
+            ))}
+            </select>
+          </div>
+
+        ))}
+        <button
+          onClick={() => { setFilters({ country: "", currency: "", targetOrg: "", productCode: "" }); setCurrentPage(1); }}
+          style={{ padding: "10px 16px", borderRadius: "6px", border: "1px solid #ddd", backgroundColor: "#f9f9f9" }}
+        >
+          重置
+        </button>
+      </div>
+    
+      <div style={{ marginBottom: "20px", fontSize: "15px", color: "#555" }}>
+        共 <strong>{fundingChannels.length}</strong> 条支付方式 · 第 {currentPage} / {totalPages} 页
+      </div>
+      <div>
+      <table style={{
+        borderCollapse: "collapse",
+        fontSize: "15px",
+        backgroundColor: "#fff",
+        borderRadius: "12px",
+        overflow: "hidden",
+        boxShadow: "0 4px 20px rgba(0,0,0,0.06)",
+        minWidth: "1000px"
+      }}>
+        <thead>
+          <tr style={{ backgroundColor: "#ffffffff", color: "white" }}>
+            <th style={{ padding: "16px", textAlign: "left" }}>支付方式类型</th>
+            <th style={{ padding: "16px", textAlign: "left" }}>目标机构</th>
+            <th style={{ padding: "16px", textAlign: "left" }}>国家</th>
+            <th style={{ padding: "16px", textAlign: "left" }}>币种</th>
+            <th style={{ padding: "16px", textAlign: "left" }}>最小金额</th>
+            <th style={{ padding: "16px", textAlign: "left" }}>最大金额</th>
+
+          </tr>
+        </thead>
+        <tbody>
+          {currentData.map((item, index) => (
+            <tr
+              key={index}
+              style={{
+                backgroundColor: index % 2 === 0 ? "#f8f9ff" : "white",
+                transition: "background-color 0.2s"
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = "#eef0ff"}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = index % 2 === 0 ? "#f8f9ff" : "white"}
+            >
+              <td
+                  style={{
+                    padding: "16px",
+                    borderBottom: "1px solid #e9ecef",
+                    position: "relative",
+                    cursor: "pointer"
+                  }}
+                  onMouseEnter={() => setActiveRow(index)}
+                  onMouseLeave={() => setActiveRow(null)}
+                >
+                  <strong>{item.productCode}</strong>
+
+
+                  <div style={{
+                    position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            backgroundColor: "rgba(0,0,0,0.9)",
+            color: "white",
+            padding: "20px",
+            borderRadius: "12px",
+            maxWidth: "600px",
+            maxHeight: "80vh",
+            overflow: "auto",
+            zIndex: 9999,
+            boxShadow: "0 10px 40px rgba(0,0,0,0.4)",
+            fontFamily: "monospace",
+            fontSize: "14px",
+            lineHeight: "1.6",
+                    opacity: activeRow === index ? 1 : 0,
+                    visibility: activeRow === index ? "visible" : "hidden",
+                    transition: "opacity 1.2s ease, visibility 1.2s ease",
+                    marginTop: "8px",
+                    maxWidth: "600px",
+                    wordBreak: "break-all"
+                  }}
+                  onMouseEnter={() => setActiveRow(index)}  
+                  onMouseLeave={() => setActiveRow(null)}   
+                  >
+                    <div style={{ marginBottom: "12px", fontWeight: "bold", color: "#4ade80" }}>
+                      API Params
+                    </div>
+                    <pre style={{ margin: 0 }}>
+                      {JSON.stringify(item, null, 2)}
+                    </pre>
+                  </div>
+                </td>
+              <td style={{ padding: "16px", borderBottom: "1px solid #e9ecef" }}>
+                {item.targetOrg}
+              </td>
+              <td style={{ padding: "16px", borderBottom: "1px solid #e9ecef" }}>
+                {item.country}
+              </td>
+              <td style={{ padding: "16px", borderBottom: "1px solid #e9ecef" }}>
+                {item.currency}
+              </td>
+              <td style={{ padding: "16px", borderBottom: "1px solid #e9ecef" }}>
+                {item.minAmount}
+              </td>
+              <td style={{ padding: "16px", borderBottom: "1px solid #e9ecef" }}>
+                {item.maxAmount}
+              </td>
+
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {hoveredRow && (
+          <div style={{
+            position: "fixed",
+            top: "50%",
+            left: "50%",
+            transform: "translate(-50%, -50%)",
+            backgroundColor: "rgba(0,0,0,0.9)",
+            color: "white",
+            padding: "20px",
+            borderRadius: "12px",
+            maxWidth: "600px",
+            maxHeight: "80vh",
+            overflow: "auto",
+            zIndex: 9999,
+            boxShadow: "0 10px 40px rgba(0,0,0,0.4)",
+            fontFamily: "monospace",
+            fontSize: "14px",
+            lineHeight: "1.6"
+          }}>
+            <div style={{ marginBottom: "12px", fontSize: "16px", fontWeight: "bold" }}>
+              当前行完整数据
+            </div>
+            <pre style={{ margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-all" }}>
+              {JSON.stringify(hoveredRow, null, 2)}
+            </pre>
+            <div style={{ marginTop: "16px", textAlign: "right", fontSize: "12px", opacity: 0.8 }}>
+              鼠标移开自动关闭
+            </div>
+          </div>
+        )}
+      </div>
+      <div style={{ marginTop: "32px", display: "flex", justifyContent: "center", alignItems: "center", gap: "12px", flexWrap: "wrap" }}>
+        <button
+          onClick={() => goToPage(1)}
+          disabled={currentPage === 1}
+          style={{
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "1px solid #ddd",
+            backgroundColor: currentPage === 1 ? "#f5f5f5" : "white",
+            cursor: currentPage === 1 ? "not-allowed" : "pointer",
+            opacity: currentPage === 1 ? 0.5 : 1,
+          }}
+        >
+        首页
+        </button>
+        <button
+          onClick={() => goToPage(currentPage - 1)}
+          disabled={currentPage === 1}
+          style={{ padding: "10px 18px", borderRadius: "8px", border: "1px solid #ddd", backgroundColor: currentPage === 1 ? "#f5f5f5" : "white" }}
+        >
+          上一页
+        </button>
+
+        <span style={{ margin: "0 20px", color: "#666", fontSize: "15px" }}>
+          第 {currentPage} / {totalPages} 页
+        </span>
+
+        <button
+          onClick={() => goToPage(currentPage + 1)}
+          disabled={currentPage === totalPages}
+          style={{ padding: "10px 18px", borderRadius: "8px", border: "1px solid #ddd", backgroundColor: currentPage === totalPages ? "#f5f5f5" : "white" }}
+        >
+          下一页
+        </button>
+        <button
+          onClick={() => goToPage(totalPages)}
+          disabled={currentPage === totalPages}
+          style={{
+            padding: "10px 18px",
+            borderRadius: "8px",
+            border: "1px solid #ddd",
+            backgroundColor: currentPage === totalPages ? "#f5f5f5" : "white",
+            cursor: currentPage === totalPages ? "not-allowed" : "pointer",
+            opacity: currentPage === totalPages ? 0.5 : 1,
+          }}
+        >
+          末页
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<FundingChannelTable />
+
+
